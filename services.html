@@ -191,12 +191,7 @@ html{scroll-behavior:smooth}
 .phero .btn{background:#fff;color:var(--ink)}.phero .btn:hover{background:var(--ink);color:#fff}
 .phero .btn.ghost{background:none;color:#fff}.phero .btn.ghost:hover{background:#fff;color:var(--ink)}
 .pword{margin-top:auto;padding-top:40px;text-align:center;font-weight:600;letter-spacing:-.055em;line-height:.9;white-space:nowrap;color:#f6efe6;user-select:none;transform:translateY(7%)}
-.jump{position:sticky;top:76px;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:12px var(--pad);background:rgba(245,244,241,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);scrollbar-width:none}
-.jump::-webkit-scrollbar{display:none}
-.jump a{flex:none;display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line);font-size:17px;white-space:nowrap;transition:background .25s,color .25s,box-shadow .25s}
-.jump a i{width:9px;height:9px;border-radius:50%;background:var(--c)}
-.jump a:hover,.jump a.on{background:var(--ink);color:#fff;box-shadow:none}
-.cat{scroll-margin-top:124px;background:var(--bg)}
+.cat{scroll-margin-top:80px;background:var(--bg)}
 .cat:nth-child(odd){background:#e7e5df}
 .ch{position:relative;height:clamp(300px,40vw,500px);overflow:hidden;color:#fff;isolation:isolate;background:#2b2926}
 .ch img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;z-index:-2}
@@ -230,7 +225,7 @@ html{scroll-behavior:smooth}
  .pests{grid-template-columns:1fr}
  .phero{padding-top:120px;min-height:0}
 }
-@media(max-width:700px){.jump{top:76px}.pword{padding-top:28px}}
+@media(max-width:700px){.pword{padding-top:28px}}
 </style>
 </head>
 <body>
@@ -251,7 +246,6 @@ html{scroll-behavior:smooth}
   <div class="cta"><a class="btn" href="tel:+35799489888">99 489888</a><a class="btn ghost" href="#contact" data-el="Δωρεάν προσφορά">Free quote</a></div>
   <div class="pword" id="pword" aria-hidden="true">Services</div>
 </section>
-<nav class="jump" id="jump" aria-label="Services"></nav>
 <div id="cats"></div>
 <section class="band">
   <div><h2 data-el="Δεν ξέρετε τι είναι;">Not sure what it is?</h2><p data-el="Περιγράψτε μας τι είδατε ή στείλτε μια φωτογραφία στο WhatsApp. Θα σας πούμε τι είναι και τι χρειάζεται.">Tell us what you saw, or send a photo on WhatsApp. We will tell you what it is and what it needs.</p></div>
@@ -345,7 +339,6 @@ function render(){
  $('#cats').innerHTML=CATS.map(function(c,i){var d=c[lang];
   var n=PESTS[c.id].length;
   return '<section class="cat" id="'+c.id+'" style="--c:'+c.c+'"><div class="ch"><img loading="lazy" alt="" src="'+U(SPIC[i],1800)+'"><div class="in"><span class="no">0'+(i+1)+'</span><h2>'+d[0]+'</h2><p class="who">'+d[1]+'</p></div></div><div class="cbody"><div class="cl"><small>'+T('Signs to look for','Σημάδια')+'</small><ul class="signs">'+d[2].map(li).join('')+'</ul><div class="cta"><a class="btn" href="tel:+35799489888">'+T('Call 99 489888','Καλέστε 99 489888')+'</a><a class="btn ghost" href="#contact">'+T('Free quote','Δωρεάν προσφορά')+'</a></div></div><ul class="pests">'+PESTS[c.id].map(function(p,k){return '<li class="pest'+(n%2&&k===n-1?' odd':'')+'"><h3>'+p[o]+'</h3><p>'+p[o+1]+'</p></li>'}).join('')+'</ul></div></section>'}).join('');
- $('#jump').innerHTML=CATS.map(function(c){return '<a href="#'+c.id+'" style="--c:'+c.c+'"><i></i>'+c[lang][0]+'</a>'}).join('');
  $('#flist').innerHTML=CATS.map(function(c){return '<li><a href="#'+c.id+'">'+c[lang][0]+'</a></li>'}).join('');
  ['.m1','.m2'].forEach(function(s,i){var h=AREAS[lang][i].map(function(a){return '<span>'+a+'</span>'}).join('');$(s).innerHTML=h+h+h});
 }
@@ -392,8 +385,6 @@ addEventListener('keydown',function(e){if(e.key==='Escape')menu(false)});
 function spy(){
  $('#hdr').classList.toggle('solid',hero.getBoundingClientRect().bottom<80);
  var cur=null;$$('.cat').forEach(function(s){if(s.getBoundingClientRect().top<innerHeight*.45)cur=s.id});
- $$('#jump a').forEach(function(a){var on=a.getAttribute('href')==='#'+cur;a.classList.toggle('on',on);if(on&&a.scrollIntoView&&!a._s){a._s=1}else if(!on)a._s=0;
-  if(on){var j=$('#jump'),x=a.offsetLeft-j.clientWidth/2+a.offsetWidth/2;if(Math.abs(j.scrollLeft-x)>40&&j.scrollWidth>j.clientWidth)j.scrollLeft=x}});
 }
 addEventListener('scroll',spy,{passive:true});
 $$('#form,#cbform').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();f.querySelector('.sent').textContent=T('Design preview: nothing was sent.','Προεπισκόπηση σχεδίου: δεν στάλθηκε τίποτα.')})});
