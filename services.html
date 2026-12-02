@@ -238,6 +238,9 @@ html{scroll-behavior:smooth}
 .cwrap .ic{flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--c);display:grid;place-items:center;color:var(--ink);font-style:normal;margin:0}
 .cwrap .pest h3{font-size:clamp(24px,2.2vw,30px)}.cwrap .pest p{margin-top:6px;color:var(--mute)}.cwrap .pest+.pest{border-top:1px solid var(--line)}
 @media(max-width:1000px){.cwrap{grid-template-columns:1fr}}
+
+.ch{min-height:100vh;min-height:100svh;padding:96px 0 56px}
+.cat{scroll-margin-top:0}
 @media(max-width:1000px){
  .cbody,.cat:nth-child(even) .cbody,.band{grid-template-columns:1fr}.cl,.cat:nth-child(even) .cl{position:static;order:0}
  .pests{grid-template-columns:1fr}
@@ -412,6 +415,21 @@ requestAnimationFrame(tick);
 function refresh(){if(window.ScrollTrigger&&!still)ScrollTrigger.refresh()}
 if(document.fonts)document.fonts.ready.then(function(){layout();refresh()});
 addEventListener('load',refresh);
+})();
+
+/* full-screen service paging: one wheel/key step jumps to the next service */
+(function(){var lock=0,mq=function(){return innerWidth>1000&&innerHeight>640};
+function secs(){return Array.prototype.slice.call(document.querySelectorAll('.phero,.cat,.band'))}
+function go(d){var a=secs(),y=scrollY,cur=-1,i;for(i=0;i<a.length;i++){if(a[i].getBoundingClientRect().top+y<=y+40)cur=i}
+ var t=cur+d;if(cur<0||t<0||t>=a.length)return false;
+ var inCat=a[cur].classList.contains('cat')||a[t].classList.contains('cat');if(!inCat)return false;
+ if(d>0&&a[cur].getBoundingClientRect().bottom>innerHeight+40)return false;
+ if(d<0&&a[cur].getBoundingClientRect().top<-40&&a[cur].getBoundingClientRect().height>innerHeight+40)return false;
+ if(d<0&&Math.abs(a[cur].getBoundingClientRect().top)>40)t=cur;
+ lock=Date.now()+900;window.scrollTo({top:a[t].getBoundingClientRect().top+y,behavior:'smooth'});return true}
+addEventListener('wheel',function(e){if(!mq()||e.ctrlKey||Math.abs(e.deltaY)<4)return;if(Date.now()<lock){if(document.querySelector('.cat'))e.preventDefault();return}
+ if(go(e.deltaY>0?1:-1))e.preventDefault()},{passive:false});
+addEventListener('keydown',function(e){if(!mq()||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName))return;var d=({ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1})[e.key];if(d&&Date.now()>=lock&&go(d))e.preventDefault()});
 })();
 </script>
 </body>
