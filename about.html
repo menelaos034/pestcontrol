@@ -17,10 +17,11 @@ a{color:inherit;text-decoration:none}button,input,textarea{font:inherit;color:in
 h1,h2,h3{font-weight:500;line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
 h2{font-size:clamp(38px,5vw,68px)}
 img{display:block;max-width:100%}
-.sec{padding:clamp(88px,11vw,168px) var(--pad)}
-.label{display:block;font-size:17px;color:var(--mute)}
-.head{display:grid;grid-template-columns:1fr 2fr;gap:24px;align-items:start;margin-bottom:clamp(40px,5vw,72px)}
-.head .label{padding-top:12px}
+.sec{padding:clamp(72px,8.5vw,128px) var(--pad)}
+.label{display:block;font-size:clamp(20px,1.7vw,24px);color:var(--mute)}
+.head{display:block;margin-bottom:clamp(36px,4.5vw,64px)}
+.intro .head{display:grid;grid-template-columns:1fr 2fr;gap:24px;align-items:start}
+.head .label{padding-top:8px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:99px;background:var(--ink);color:#fff;font-weight:500;font-size:17px;white-space:nowrap;transition:background .3s,color .3s,transform .3s}
 .btn:hover{transform:translateY(-2px);background:var(--red)}
 .btn.light{background:#fff;color:var(--ink)}.btn.light:hover{background:var(--ink);color:#fff}
@@ -32,7 +33,7 @@ header.solid{background:rgba(245,244,241,.9);-webkit-backdrop-filter:blur(14px);
 .logo span{font-weight:400;opacity:.7;margin-left:6px;font-size:17px;letter-spacing:0}
 header nav{display:flex;gap:32px;margin-right:auto;font-size:18px;white-space:nowrap}
 header nav a{opacity:.92;transition:opacity .2s}header nav a:hover{opacity:1}
-.lang{display:flex;font-size:13px;font-weight:500}.lang button{padding:8px 7px;opacity:.5}.lang button[aria-pressed=true]{opacity:1}
+.lang{display:flex;font-size:17px;font-weight:500}.lang button{padding:8px 7px;opacity:.5}.lang button[aria-pressed=true]{opacity:1}
 header .tel{font-size:17px;font-weight:500;white-space:nowrap}
 header .btn{min-height:42px;background:#fff;color:var(--ink)}header.solid .btn{background:var(--ink);color:#fff}header .btn:hover{background:var(--red);color:#fff}
 .burger{display:none;width:40px;height:40px;place-content:center;gap:7px}.burger i{display:block;width:22px;height:1.5px;background:currentColor}
@@ -101,11 +102,10 @@ body.menu header{background:var(--bg);color:var(--ink)}body.menu header .btn{bac
 
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .step{border-top:1px solid var(--ink);padding-top:22px}
-.step b{display:block;font-weight:400;color:var(--red);font-size:17px;margin-bottom:56px}
+.step b{display:block;font-weight:400;color:var(--red);font-size:17px;margin-bottom:22px}
 .step h3{font-size:26px;margin-bottom:10px}.step p{color:var(--mute);max-width:32ch}
 
-.areas{padding:0 0 clamp(88px,11vw,168px);overflow:hidden}
-.areas .label{padding:0 var(--pad);margin-bottom:24px}
+.areas{padding:0 0 clamp(72px,8.5vw,128px);overflow:hidden}
 .mq{display:flex;width:max-content;font-size:clamp(30px,4.4vw,60px);font-weight:500;letter-spacing:-.03em;white-space:nowrap;line-height:1.4;will-change:transform}
 .mq span{padding:0 .45em}.mq span::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-left:.9em;vertical-align:middle}
 .mq.m2{color:#b5b1a9}
@@ -116,8 +116,9 @@ body.menu header{background:var(--bg);color:var(--ink)}body.menu header .btn{bac
 .q{background:#fff;border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:20px;justify-content:flex-start}
 .q p{font-size:19px;line-height:1.45;color:var(--ink);margin-bottom:auto;padding-bottom:20px}.q footer{font-size:17px;display:flex;flex-direction:column;color:var(--mute)}.q footer b{color:var(--ink);font-weight:500}
 .stars{color:#f5a623;letter-spacing:.08em;font-size:19px;line-height:1}
+.grow{display:flex;justify-content:space-between;align-items:center;gap:16px 24px;flex-wrap:wrap;margin:0 0 32px}.grow .gsum{margin:0}
 .gsum{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 28px;font-size:17px}.gsum strong{font-size:28px;font-weight:500;letter-spacing:-.03em}
-.gall{margin-top:28px}
+.gall{margin:0}
 
 .contact{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,8vw,128px);border-top:1px solid var(--line);background:var(--bg)}
 .contact>picture{display:contents}
@@ -134,7 +135,7 @@ form input:focus,form textarea:focus{border-color:var(--ink);outline:0}
 .sent{font-size:17px;margin-top:12px;min-height:1.4em}
 
 /* footer */
-.foot{margin:0 10px 10px;border-radius:22px;background:var(--ink);color:#fff;padding:clamp(48px,6vw,88px) calc(var(--pad) - 10px) 0;overflow:hidden}
+.foot{margin:0;border-radius:28px 28px 0 0;background:var(--ink);color:#fff;padding:clamp(48px,6vw,88px) var(--pad) 0;overflow:hidden}
 .fg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
 .foot h4{font-size:17px;font-weight:400;color:#8f8b84;margin-bottom:16px}
 .foot ul{list-style:none;font-size:17px;line-height:2.1}.foot ul a:hover{color:#ff6a5e}
@@ -186,7 +187,7 @@ form input:focus,form textarea:focus{border-color:var(--ink);outline:0}
 html{scroll-behavior:smooth}
 .phero{position:relative;overflow:hidden;background:var(--red);color:#fff;padding:148px var(--pad) 0;min-height:min(92svh,800px);display:flex;flex-direction:column;isolation:isolate}
 .phero .hbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.17;mix-blend-mode:luminosity;z-index:-1;pointer-events:none}
-.phero .label{color:rgba(255,255,255,.75)}
+.phero .label{color:rgba(255,255,255,.85);font-size:clamp(22px,2vw,28px);font-weight:500}
 .phero h1{font-size:clamp(40px,6.2vw,96px);max-width:13em;margin-top:18px}
 .phero p.lead{margin-top:22px;max-width:34em;font-size:clamp(18px,1.5vw,21px);opacity:.92}
 .phero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
@@ -199,6 +200,7 @@ html{scroll-behavior:smooth}
 .band .num{display:block;font-size:clamp(40px,5vw,72px);font-weight:500;letter-spacing:-.04em;line-height:1.1}
 .band .btn{margin-top:18px}
 .areas.pa{padding-top:clamp(64px,8vw,120px)}
+.intro .head{display:block}
 .abig{font-size:clamp(28px,3.6vw,52px);line-height:1.2;letter-spacing:-.025em;font-weight:500;max-width:22em}
 .astats{margin-top:clamp(48px,6vw,88px)}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:stretch;margin:0 0 clamp(88px,11vw,168px)}
@@ -244,8 +246,7 @@ html{scroll-behavior:smooth}
   <div class="pword" id="pword" aria-hidden="true">About</div>
 </section>
 <section class="sec intro">
-  <div class="head"><span class="label" data-el="Ποιοι είμαστε">Who we are</span>
-  <p class="abig" data-el="Από το 1989 κρατάμε τα παράσιτα έξω από σπίτια, εστιατόρια και καταστήματα, με ασφαλείς μεθόδους και εγγυημένη εργασία.">Since 1989 we have kept pests out of homes, restaurants and shops, with safe, eco-friendly methods and work we guarantee.</p></div>
+  <div class="head"><p class="abig" data-el="Από το 1989 κρατάμε τα παράσιτα έξω από σπίτια, εστιατόρια και καταστήματα, με ασφαλείς μεθόδους και εγγυημένη εργασία.">Since 1989 we have kept pests out of homes, restaurants and shops, with safe, eco-friendly methods and work we guarantee.</p></div>
   <div class="stats astats">
     <div class="stat"><strong>1989</strong><span data-el="Έτος ίδρυσης">Year established</span></div>
     <div class="stat"><strong>24/7</strong><span data-el="Κρατήσεις κάθε μέρα">Bookings, any day</span></div>
@@ -255,12 +256,12 @@ html{scroll-behavior:smooth}
 </section>
 <section class="split" id="how">
   <div class="pic"><img loading="lazy" alt="" src="work.webp"></div>
-  <div class="txt"><span class="label" data-el="Πώς δουλεύουμε">How we work</span><h2 data-el="Ένας τεχνικός, ένα πλάνο, μια λύση.">One technician, one plan, one fix.</h2>
+  <div class="txt"><h2 data-el="Ένας τεχνικός, ένα πλάνο, μια λύση.">One technician, one plan, one fix.</h2>
   <p data-el="Κάθε επίσκεψη ξεκινά με έλεγχο: βρίσκουμε τι είναι και από πού μπαίνει. Μετά εφαρμόζουμε την κατάλληλη θεραπεία και σας εξηγούμε πώς να το αποτρέψετε.">Every visit starts with an inspection: we find what it is and where it gets in. Then we apply the right treatment and explain how to stop it coming back.</p>
   <a class="btn" style="margin-top:28px" href="services.html" data-el="Δείτε τις υπηρεσίες">See all services</a></div>
 </section>
 <section class="sec" style="padding-top:0">
-  <div class="head"><span class="label" data-el="Τι υποσχόμαστε">What you can expect</span><h2 data-el="Απλά και καθαρά.">Simple and clear.</h2></div>
+  <div class="head"><h2 data-el="Απλά και καθαρά.">Simple and clear.</h2></div>
   <div class="vals">
     <div class="val"><h3 data-el="Με άδεια">Licensed</h3><p data-el="Με άδεια από τις υγειονομικές αρχές της Κύπρου.">Licensed by the Cyprus health authority.</p></div>
     <div class="val"><h3 data-el="Εγγυημένη εργασία">Work we guarantee</h3><p data-el="Αν το πρόβλημα επιστρέψει, επιστρέφουμε κι εμείς.">If the problem comes back, so do we.</p></div>
@@ -273,8 +274,11 @@ html{scroll-behavior:smooth}
   <div class="t"><h2 data-el="Σπίτια, εστιατόρια, καταστήματα. Όλη η Κύπρος.">Homes, restaurants, shops. All of Cyprus.</h2><p data-el="Η ίδια προσοχή σε κάθε χώρο, από το 1989.">The same care in every space, since 1989.</p></div>
 </section>
 <section class="sec quotes" id="clients">
-  <div class="head"><span class="label" data-el="Κριτικές Google">Google reviews</span><h2 data-el="Μας εμπιστεύονται">They trust us</h2></div>
+  <div class="head"><h2 data-el="Μας εμπιστεύονται">They trust us</h2></div>
+  <div class="grow">
   <a class="gsum" href="https://share.google/HngqXgGm9oHwxzK4D" target="_blank" rel="noopener"><svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2.1 5-4.5 6.6v5.5h7.3c4.3-4 6.5-9.8 6.5-16.1z"/><path fill="#34A853" d="M24 46c6.1 0 11.2-2 14.9-5.4l-7.3-5.5c-2 1.4-4.600 2.200-7.600 2.200-5.900 0-10.800-4-12.600-9.300H3.900v5.700C7.600 41.100 15.200 46 24 46z"/><path fill="#FBBC05" d="M11.400 28c-.5-1.400-.7-2.800-.7-4.300s.3-2.900.7-4.300v-5.700H3.900C2.400 16.700 1.500 20.200 1.500 24s.9 7.300 2.400 10.300l7.500-6.300z"/><path fill="#EA4335" d="M24 10.700c3.300 0 6.300 1.100 8.700 3.400l6.500-6.500C35.200 3.900 30.100 2 24 2 15.200 2 7.600 6.900 3.900 14.100l7.500 5.700c1.800-5.300 6.700-9.100 12.600-9.100z"/></svg><strong>5.0</strong><span class="stars" aria-hidden="true">★★★★★</span><span data-el="6 κριτικές στο Google">6 reviews on Google</span></a>
+  <a class="btn gall" href="https://share.google/HngqXgGm9oHwxzK4D" target="_blank" rel="noopener" data-el="Δείτε όλες τις κριτικές στο Google">See all reviews on Google</a>
+  </div>
   <div class="qg">
 <blockquote class="q"><div class="stars" role="img" aria-label="5 / 5">★★★★★</div><p>I called for a quote and received the same day servive. Excellent price and friendly staff. Was instructed for Do's and Dont's in a very professional manner. Thank you for the excellent job!</p><footer><b>Marina Gospodinova</b><span data-el="3 χρόνια πριν">3 years ago</span></footer></blockquote>
 <blockquote class="q"><div class="stars" role="img" aria-label="5 / 5">★★★★★</div><p>Very professional employees with knowledge about their job, very kind and communicative, price is also very good, they came so fast! 10/10</p><footer><b>Jagoda Osińska</b><span data-el="πριν από 1 χρόνο">a year ago</span></footer></blockquote>
@@ -283,14 +287,12 @@ html{scroll-behavior:smooth}
 <blockquote class="q"><div class="stars" role="img" aria-label="5 / 5">★★★★★</div><p>THE BEST!! THANK YOU!!</p><footer><b>Lelos JDM</b><span data-el="3 χρόνια πριν">3 years ago</span></footer></blockquote>
 <blockquote class="q"><div class="stars" role="img" aria-label="5 / 5">★★★★★</div><p>Thank you very much!! Very good service!!</p><footer><b>ΓΙΩΡΓΟΣ ΧΡΙΛΑΟΥ</b><span data-el="3 χρόνια πριν">3 years ago</span></footer></blockquote>
   </div>
-  <a class="btn gall" href="https://share.google/HngqXgGm9oHwxzK4D" target="_blank" rel="noopener" data-el="Δείτε όλες τις κριτικές στο Google">See all reviews on Google</a>
 </section>
 <section class="band">
   <div><h2 data-el="Έχετε πρόβλημα τώρα;">Got a problem right now?</h2><p data-el="Καλέστε μας ή στείλτε μήνυμα στο WhatsApp. Απαντάμε κάθε μέρα, 24 ώρες.">Call us or message on WhatsApp. We answer every day, 24 hours.</p></div>
   <div><a class="num" href="tel:+35799489888">99 489888</a><a class="btn light" href="https://wa.me/35799489888" target="_blank" rel="noopener" data-el="Μήνυμα στο WhatsApp">Message on WhatsApp</a></div>
 </section>
 <section class="areas pa" aria-label="Areas" style="margin-top:clamp(64px,8vw,120px)">
-  <span class="label" data-el="Πού πηγαίνουμε">Where we work</span>
   <div class="mq m1"></div><div class="mq m2"></div>
 </section>
 <section class="sec contact" id="contact">
@@ -374,7 +376,7 @@ function motion(){
   gsap.fromTo('.split .pic img',{yPercent:-5},{yPercent:5,ease:'none',scrollTrigger:{trigger:'.split .pic',start:'top bottom',end:'bottom top',scrub:true}});
   gsap.from('.split>div:last-child>*',{y:34,opacity:0,duration:.9,stagger:.1,ease:'power3.out',scrollTrigger:{trigger:'.split',start:'top 70%',once:true}});
   gsap.from('.val',{y:34,opacity:0,duration:.8,stagger:.09,ease:'power3.out',scrollTrigger:{trigger:'.vals',start:'top 88%',once:true}});
-  gsap.from('.sec>.head',{y:34,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.vals',start:'top 95%',once:true}});
+  gsap.from('.sec:not(.intro)>.head',{y:34,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.vals',start:'top 95%',once:true}});
   gsap.fromTo('.fb img',{yPercent:-7},{yPercent:7,ease:'none',scrollTrigger:{trigger:'.fb',start:'top bottom',end:'bottom top',scrub:true}});
   gsap.from('.fb .t>*',{y:40,opacity:0,duration:1,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'.fb',start:'top 65%',once:true}});
   gsap.from('.q',{y:40,opacity:0,duration:.9,stagger:.1,ease:'power3.out',scrollTrigger:{trigger:'.qg',start:'top 86%',once:true}});

@@ -17,10 +17,11 @@ a{color:inherit;text-decoration:none}button,input,textarea{font:inherit;color:in
 h1,h2,h3{font-weight:500;line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
 h2{font-size:clamp(38px,5vw,68px)}
 img{display:block;max-width:100%}
-.sec{padding:clamp(88px,11vw,168px) var(--pad)}
-.label{display:block;font-size:17px;color:var(--mute)}
-.head{display:grid;grid-template-columns:1fr 2fr;gap:24px;align-items:start;margin-bottom:clamp(40px,5vw,72px)}
-.head .label{padding-top:12px}
+.sec{padding:clamp(72px,8.5vw,128px) var(--pad)}
+.label{display:block;font-size:clamp(20px,1.7vw,24px);color:var(--mute)}
+.head{display:block;margin-bottom:clamp(36px,4.5vw,64px)}
+.intro .head{display:grid;grid-template-columns:1fr 2fr;gap:24px;align-items:start}
+.head .label{padding-top:8px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:99px;background:var(--ink);color:#fff;font-weight:500;font-size:17px;white-space:nowrap;transition:background .3s,color .3s,transform .3s}
 .btn:hover{transform:translateY(-2px);background:var(--red)}
 .btn.light{background:#fff;color:var(--ink)}.btn.light:hover{background:var(--ink);color:#fff}
@@ -32,7 +33,7 @@ header.solid{background:rgba(245,244,241,.9);-webkit-backdrop-filter:blur(14px);
 .logo span{font-weight:400;opacity:.7;margin-left:6px;font-size:17px;letter-spacing:0}
 header nav{display:flex;gap:32px;margin-right:auto;font-size:18px;white-space:nowrap}
 header nav a{opacity:.92;transition:opacity .2s}header nav a:hover{opacity:1}
-.lang{display:flex;font-size:13px;font-weight:500}.lang button{padding:8px 7px;opacity:.5}.lang button[aria-pressed=true]{opacity:1}
+.lang{display:flex;font-size:17px;font-weight:500}.lang button{padding:8px 7px;opacity:.5}.lang button[aria-pressed=true]{opacity:1}
 header .tel{font-size:17px;font-weight:500;white-space:nowrap}
 header .btn{min-height:42px;background:#fff;color:var(--ink)}header.solid .btn{background:var(--ink);color:#fff}header .btn:hover{background:var(--red);color:#fff}
 .burger{display:none;width:40px;height:40px;place-content:center;gap:7px}.burger i{display:block;width:22px;height:1.5px;background:currentColor}
@@ -101,11 +102,10 @@ body.menu header{background:var(--bg);color:var(--ink)}body.menu header .btn{bac
 
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .step{border-top:1px solid var(--ink);padding-top:22px}
-.step b{display:block;font-weight:400;color:var(--red);font-size:17px;margin-bottom:56px}
+.step b{display:block;font-weight:400;color:var(--red);font-size:17px;margin-bottom:22px}
 .step h3{font-size:26px;margin-bottom:10px}.step p{color:var(--mute);max-width:32ch}
 
-.areas{padding:0 0 clamp(88px,11vw,168px);overflow:hidden}
-.areas .label{padding:0 var(--pad);margin-bottom:24px}
+.areas{padding:0 0 clamp(72px,8.5vw,128px);overflow:hidden}
 .mq{display:flex;width:max-content;font-size:clamp(30px,4.4vw,60px);font-weight:500;letter-spacing:-.03em;white-space:nowrap;line-height:1.4;will-change:transform}
 .mq span{padding:0 .45em}.mq span::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-left:.9em;vertical-align:middle}
 .mq.m2{color:#b5b1a9}
@@ -116,8 +116,9 @@ body.menu header{background:var(--bg);color:var(--ink)}body.menu header .btn{bac
 .q{background:#fff;border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:20px;justify-content:flex-start}
 .q p{font-size:19px;line-height:1.45;color:var(--ink);margin-bottom:auto;padding-bottom:20px}.q footer{font-size:17px;display:flex;flex-direction:column;color:var(--mute)}.q footer b{color:var(--ink);font-weight:500}
 .stars{color:#f5a623;letter-spacing:.08em;font-size:19px;line-height:1}
+.grow{display:flex;justify-content:space-between;align-items:center;gap:16px 24px;flex-wrap:wrap;margin:0 0 32px}.grow .gsum{margin:0}
 .gsum{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 28px;font-size:17px}.gsum strong{font-size:28px;font-weight:500;letter-spacing:-.03em}
-.gall{margin-top:28px}
+.gall{margin:0}
 
 .contact{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,8vw,128px);border-top:1px solid var(--line);background:var(--bg)}
 .contact>picture{display:contents}
@@ -134,7 +135,7 @@ form input:focus,form textarea:focus{border-color:var(--ink);outline:0}
 .sent{font-size:17px;margin-top:12px;min-height:1.4em}
 
 /* footer */
-.foot{margin:0 10px 10px;border-radius:22px;background:var(--ink);color:#fff;padding:clamp(48px,6vw,88px) calc(var(--pad) - 10px) 0;overflow:hidden}
+.foot{margin:0;border-radius:28px 28px 0 0;background:var(--ink);color:#fff;padding:clamp(48px,6vw,88px) var(--pad) 0;overflow:hidden}
 .fg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
 .foot h4{font-size:17px;font-weight:400;color:#8f8b84;margin-bottom:16px}
 .foot ul{list-style:none;font-size:17px;line-height:2.1}.foot ul a:hover{color:#ff6a5e}
@@ -242,7 +243,6 @@ html{scroll-behavior:smooth}
 <nav class="drawer" id="drawer" aria-label="Mobile"><a href="about.html" data-el="Η εταιρεία">About</a><a href="services.html" data-el="Υπηρεσίες">Services</a><a href="index.html#how" data-el="Πώς δουλεύουμε">How it works</a><a href="contact.html" data-el="Επικοινωνία">Contact</a><a href="tel:+35799489888">99 489888</a></nav>
 <main id="top">
 <section class="phero" id="phero"><img class="hbg" src="work.webp" alt="" fetchpriority="low">
-  <span class="label" data-el="Υπηρεσίες">Services</span>
   <h1 data-el="Ό,τι έρπει, πετά ή ροκανίζει.">Everything that crawls, flies or gnaws.</h1>
   <p class="lead" data-el="Μία σελίδα για όλες τις υπηρεσίες μας. Βρείτε το πρόβλημά σας, δείτε τι κάνουμε και καλέστε μας, όποια ώρα.">One page for everything we treat. Find your problem, see what we do, and call us any time.</p>
   <div class="cta"><a class="btn" href="tel:+35799489888">99 489888</a><a class="btn ghost" href="#contact" data-el="Δωρεάν προσφορά">Free quote</a></div>
@@ -254,7 +254,6 @@ html{scroll-behavior:smooth}
   <div><a class="num" href="tel:+35799489888">99 489888</a><a class="btn light" href="https://wa.me/35799489888" target="_blank" rel="noopener" data-el="Μήνυμα στο WhatsApp">Message on WhatsApp</a></div>
 </section>
 <section class="areas pa" aria-label="Areas">
-  <span class="label" data-el="Πού πηγαίνουμε">Where we work</span>
   <div class="mq m1"></div><div class="mq m2"></div>
 </section>
 <section class="sec contact" id="contact">
