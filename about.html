@@ -199,8 +199,11 @@ html{scroll-behavior:smooth}
 .areas.pa{padding-top:clamp(64px,8vw,120px)}
 .abig{font-size:clamp(28px,3.6vw,52px);line-height:1.2;letter-spacing:-.025em;font-weight:500;max-width:22em}
 .astats{margin-top:clamp(48px,6vw,88px)}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
-.split .pic{aspect-ratio:4/5}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:stretch;margin:0 0 clamp(88px,11vw,168px)}
+.split .pic{position:relative;overflow:hidden;background:#d9d8d4}
+.split .pic img{position:absolute;left:0;top:-6%;width:100%;height:112%;object-fit:cover}
+.split .pic{aspect-ratio:auto;min-height:clamp(420px,46vw,720px)}
+.split .txt{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(48px,6vw,96px) var(--pad) clamp(48px,6vw,96px) clamp(40px,6vw,104px)}
 .split h2{font-size:clamp(34px,4vw,56px)}
 .split p{margin-top:18px;color:var(--mute);max-width:34em}
 .vals{display:grid;grid-template-columns:repeat(2,1fr);gap:0 clamp(24px,4vw,64px)}
@@ -216,7 +219,7 @@ html{scroll-behavior:smooth}
 .fb .t{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(32px,5vw,72px)}
 .fb h2{font-size:clamp(38px,6vw,92px);max-width:11em}
 .fb p{margin-top:18px;max-width:30em;opacity:.9;font-size:clamp(18px,1.5vw,21px)}
-@media(max-width:1000px){.split,.vals,.band{grid-template-columns:1fr}.phero{padding-top:120px;min-height:0}.split .pic{aspect-ratio:4/3}}
+@media(max-width:1000px){.split,.vals,.band{grid-template-columns:1fr}.phero{padding-top:120px;min-height:0}.split .pic{aspect-ratio:4/3;min-height:0}.split .txt{padding:48px var(--pad)}}
 @media(max-width:700px){.pword{padding-top:28px}}
 </style>
 </head>
@@ -248,9 +251,9 @@ html{scroll-behavior:smooth}
     <div class="stat"><strong>2</strong><span data-el="Γλώσσες: Ελληνικά και Αγγλικά">Languages: Greek and English</span></div>
   </div>
 </section>
-<section class="sec split" style="padding-top:0">
-  <div class="pic"><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1630327985060-7a03fda1daf4?w=1000&q=75&auto=format&fit=crop"></div>
-  <div><span class="label" data-el="Πώς δουλεύουμε">How we work</span><h2 data-el="Ένας τεχνικός, ένα πλάνο, μια λύση.">One technician, one plan, one fix.</h2>
+<section class="split" id="how">
+  <div class="pic"><img loading="lazy" alt="" src="work.webp"></div>
+  <div class="txt"><span class="label" data-el="Πώς δουλεύουμε">How we work</span><h2 data-el="Ένας τεχνικός, ένα πλάνο, μια λύση.">One technician, one plan, one fix.</h2>
   <p data-el="Κάθε επίσκεψη ξεκινά με έλεγχο: βρίσκουμε τι είναι και από πού μπαίνει. Μετά εφαρμόζουμε την κατάλληλη θεραπεία και σας εξηγούμε πώς να το αποτρέψετε.">Every visit starts with an inspection: we find what it is and where it gets in. Then we apply the right treatment and explain how to stop it coming back.</p>
   <a class="btn" style="margin-top:28px" href="services.html" data-el="Δείτε τις υπηρεσίες">See all services</a></div>
 </section>
