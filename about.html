@@ -210,6 +210,12 @@ html{scroll-behavior:smooth}
 .tl a{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line);transition:background .25s,color .25s}
 .tl a:hover{background:var(--ink);color:#fff}.tl i{width:9px;height:9px;border-radius:50%;background:var(--c)}
 .areas.pa{padding-top:0}
+.fb{position:relative;height:clamp(380px,60vw,740px);overflow:hidden;color:#fff;isolation:isolate;background:#2b2926;margin:clamp(24px,4vw,64px) 0}
+.fb img{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover;object-position:50% 40%;z-index:-2}
+.fb::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(15,13,12,.7),rgba(15,13,12,.1) 75%),linear-gradient(transparent 50%,rgba(15,13,12,.5))}
+.fb .t{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(32px,5vw,72px)}
+.fb h2{font-size:clamp(38px,6vw,92px);max-width:11em}
+.fb p{margin-top:18px;max-width:30em;opacity:.9;font-size:clamp(18px,1.5vw,21px)}
 @media(max-width:1000px){.split,.vals,.band{grid-template-columns:1fr}.phero{padding-top:120px;min-height:0}.split .pic{aspect-ratio:4/3}}
 @media(max-width:700px){.pword{padding-top:28px}}
 </style>
@@ -256,6 +262,10 @@ html{scroll-behavior:smooth}
     <div class="val"><h3 data-el="Ασφαλείς μέθοδοι">Safe methods</h3><p data-el="Φιλικές προς το περιβάλλον μέθοδοι για σπίτια, εστιατόρια και καταστήματα.">Eco-friendly methods for homes, restaurants and shops.</p></div>
     <div class="val"><h3 data-el="Δωρεάν προσφορά">Free quote</h3><p data-el="Χωρίς καμία δέσμευση, σε ανταγωνιστικές τιμές.">No obligation, and competitive prices.</p></div>
   </div>
+</section>
+<section class="fb" aria-label="Photo">
+  <img loading="lazy" alt="" src="https://images.unsplash.com/photo-1581578017093-cd30fce4eeb7?w=2400&q=80&auto=format&fit=crop">
+  <div class="t"><h2 data-el="Σπίτια, εστιατόρια, καταστήματα. Όλη η Κύπρος.">Homes, restaurants, shops. All of Cyprus.</h2><p data-el="Η ίδια προσοχή σε κάθε χώρο, από το 1989.">The same care in every space, since 1989.</p></div>
 </section>
 <section class="sec" style="padding-top:0">
   <div class="head"><span class="label" data-el="Υπηρεσίες">Services</span><h2 data-el="Ό,τι χρειάζεται το χώρο σας.">Everything your space needs.</h2></div>
@@ -366,6 +376,8 @@ function motion(){
   gsap.from('.split>div:last-child>*',{y:34,opacity:0,duration:.9,stagger:.1,ease:'power3.out',scrollTrigger:{trigger:'.split',start:'top 70%',once:true}});
   gsap.from('.val',{y:34,opacity:0,duration:.8,stagger:.09,ease:'power3.out',scrollTrigger:{trigger:'.vals',start:'top 88%',once:true}});
   gsap.from('.sec>.head',{y:34,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.vals',start:'top 95%',once:true}});
+  gsap.fromTo('.fb img',{yPercent:-7},{yPercent:7,ease:'none',scrollTrigger:{trigger:'.fb',start:'top bottom',end:'bottom top',scrub:true}});
+  gsap.from('.fb .t>*',{y:40,opacity:0,duration:1,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'.fb',start:'top 65%',once:true}});
   gsap.from('.q',{y:40,opacity:0,duration:.9,stagger:.1,ease:'power3.out',scrollTrigger:{trigger:'.qg',start:'top 86%',once:true}});
   gsap.from('.band>*',{y:40,opacity:0,duration:1,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'.band',start:'top 86%',once:true}});
   $$('.contact>div,.contact>form').forEach(function(e){gsap.from(e,{y:40,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:e,start:'top 86%',once:true}})});

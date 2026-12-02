@@ -196,21 +196,29 @@ html{scroll-behavior:smooth}
 .jump a{flex:none;display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line);font-size:17px;white-space:nowrap;transition:background .25s,color .25s,box-shadow .25s}
 .jump a i{width:9px;height:9px;border-radius:50%;background:var(--c)}
 .jump a:hover,.jump a.on{background:var(--ink);color:#fff;box-shadow:none}
-.cat{scroll-margin-top:132px;display:grid;grid-template-columns:1fr 2fr;gap:clamp(32px,6vw,96px);padding:clamp(72px,9vw,136px) var(--pad);border-bottom:1px solid var(--line)}
-.cl{position:sticky;top:164px;align-self:start}
-.no{display:flex;align-items:center;gap:10px;font-size:17px;color:var(--mute)}
-.no::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
-.cl h2{font-size:clamp(36px,4vw,60px);margin-top:14px}
-.cl .who{margin-top:16px;color:var(--mute)}
-.cl small{display:block;margin:28px 0 8px;font-size:17px;color:var(--mute)}
+.cat{scroll-margin-top:124px;background:var(--bg)}
+.cat:nth-child(odd){background:#e7e5df}
+.ch{position:relative;height:clamp(300px,40vw,500px);overflow:hidden;color:#fff;isolation:isolate;background:#2b2926}
+.ch img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;z-index:-2}
+.ch::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(15,13,12,.72),rgba(15,13,12,.15) 70%),linear-gradient(transparent 40%,rgba(15,13,12,.55))}
+.ch .in{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(28px,4vw,56px)}
+.no{display:flex;align-items:center;gap:10px;font-size:17px;color:rgba(255,255,255,.85)}
+.no::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px rgba(255,255,255,.9)}
+.ch h2{font-size:clamp(40px,6.2vw,96px);margin-top:12px;max-width:11em}
+.ch .who{margin-top:14px;max-width:34em;opacity:.9;font-size:clamp(18px,1.5vw,21px)}
+.cbody{display:grid;grid-template-columns:1fr 2fr;gap:clamp(32px,6vw,96px);padding:clamp(48px,6vw,88px) var(--pad) clamp(72px,9vw,128px);align-items:start}
+.cat:nth-child(even) .cbody{grid-template-columns:2fr 1fr}.cat:nth-child(even) .cl{order:2}
+.cl{position:sticky;top:164px}
+.cl small{display:block;margin:0 0 10px;font-size:17px;color:var(--mute)}
 .signs{list-style:none}.signs li{padding-left:20px;position:relative}.signs li::before{content:"";position:absolute;left:2px;top:.72em;width:8px;height:1px;background:var(--red)}
 .cl .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
-.pic{border-radius:var(--r);overflow:hidden;aspect-ratio:16/9;background:#d9d6cf}
-.pic img{width:100%;height:112%;object-fit:cover}
-.pests{list-style:none;margin-top:clamp(28px,3vw,44px);border-top:1px solid var(--line)}
-.pest{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--line)}
-.pest h3{font-size:clamp(26px,2.8vw,38px)}
-.pest p{color:var(--mute)}
+.pests{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.pest{position:relative;background:#fff;border-radius:var(--r);padding:30px 28px 32px;overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s}
+.pest::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.pest:hover{transform:translateY(-5px);box-shadow:0 18px 40px -22px rgba(21,20,19,.35)}
+.pest h3{font-size:clamp(26px,2.6vw,36px)}
+.pest p{margin-top:12px;color:var(--mute)}
+.pest.odd{grid-column:1/-1}
 .band{margin:0 10px;border-radius:22px;background:var(--ink);color:#fff;padding:clamp(56px,7vw,104px) var(--pad);display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end;margin-top:clamp(64px,8vw,120px)}
 .band h2{font-size:clamp(34px,4.6vw,64px);max-width:12em}
 .band p{margin-top:16px;color:#b9b5ad;max-width:30em}
@@ -218,8 +226,8 @@ html{scroll-behavior:smooth}
 .band .btn{margin-top:18px}
 .areas.pa{padding-top:clamp(64px,8vw,120px)}
 @media(max-width:1000px){
- .cat,.band{grid-template-columns:1fr}.cl{position:static}
- .pest{grid-template-columns:1fr;gap:6px}
+ .cbody,.cat:nth-child(even) .cbody,.band{grid-template-columns:1fr}.cl,.cat:nth-child(even) .cl{position:static;order:0}
+ .pests{grid-template-columns:1fr}
  .phero{padding-top:120px;min-height:0}
 }
 @media(max-width:700px){.jump{top:76px}.pword{padding-top:28px}}
@@ -311,7 +319,7 @@ var CATS=[
 var AREAS={en:[['Kato Paphos','Chloraka','Peyia','Polis','Kissonerga','Tala','Mesa Chorio','Aphrodite Hills'],['Minthis Hills','Secret Valley','Pissouri','Limassol','Nicosia','Larnaca','Famagusta']],el:[['Κάτω Πάφος','Χλώρακα','Πέγεια','Πόλις','Κισσόνεργα','Τάλα','Μέσα Χωριό','Aphrodite Hills'],['Minthis Hills','Secret Valley','Πισσούρι','Λεμεσός','Λευκωσία','Λάρνακα','Αμμόχωστος']]};
 
 var U=function(id,w){return 'https://images.unsplash.com/photo-'+id+'?w='+(w||900)+'&q=75&auto=format&fit=crop'};
-var SPIC=['1630403641291-1babc7004693','1717584997221-c1e1a31efdf9','1729294428628-6d97177fd053','1624116518496-993146f67f4a','1562123404-528b41e573a0','1788768335525-587e55fd6394'];
+var SPIC=['1694473485074-b3a09b5c3b5c','1717584997221-c1e1a31efdf9','1729294428628-6d97177fd053','1624116518496-993146f67f4a','1562123404-528b41e573a0','1788768335525-587e55fd6394'];
 /* every pest inside its category: [name, text, όνομα, κείμενο] */
 var PESTS={
  crawl:[['Cockroaches','They hide by day in kitchens, drains and behind appliances. We treat the hiding places, not just what you can see.','Κατσαρίδες','Κρύβονται τη μέρα σε κουζίνες, αποχετεύσεις και πίσω από συσκευές. Θεραπεύουμε τα σημεία που κρύβονται, όχι μόνο ό,τι φαίνεται.'],
@@ -335,7 +343,8 @@ function T(en,el){return lang==='el'?el:en}
 function render(){
  var o=lang==='el'?2:0,li=function(s){return '<li>'+s+'</li>'};
  $('#cats').innerHTML=CATS.map(function(c,i){var d=c[lang];
-  return '<section class="cat" id="'+c.id+'" style="--c:'+c.c+'"><div class="cl"><span class="no">0'+(i+1)+'</span><h2>'+d[0]+'</h2><p class="who">'+d[1]+'</p><small>'+T('Signs to look for','Σημάδια')+'</small><ul class="signs">'+d[2].map(li).join('')+'</ul><div class="cta"><a class="btn" href="tel:+35799489888">'+T('Call 99 489888','Καλέστε 99 489888')+'</a><a class="btn ghost" href="#contact">'+T('Free quote','Δωρεάν προσφορά')+'</a></div></div><div class="cr"><div class="pic"><img loading="lazy" alt="" src="'+U(SPIC[i],1100)+'"></div><ul class="pests">'+PESTS[c.id].map(function(p){return '<li class="pest"><h3>'+p[o]+'</h3><p>'+p[o+1]+'</p></li>'}).join('')+'</ul></div></section>'}).join('');
+  var n=PESTS[c.id].length;
+  return '<section class="cat" id="'+c.id+'" style="--c:'+c.c+'"><div class="ch"><img loading="lazy" alt="" src="'+U(SPIC[i],1800)+'"><div class="in"><span class="no">0'+(i+1)+'</span><h2>'+d[0]+'</h2><p class="who">'+d[1]+'</p></div></div><div class="cbody"><div class="cl"><small>'+T('Signs to look for','Σημάδια')+'</small><ul class="signs">'+d[2].map(li).join('')+'</ul><div class="cta"><a class="btn" href="tel:+35799489888">'+T('Call 99 489888','Καλέστε 99 489888')+'</a><a class="btn ghost" href="#contact">'+T('Free quote','Δωρεάν προσφορά')+'</a></div></div><ul class="pests">'+PESTS[c.id].map(function(p,k){return '<li class="pest'+(n%2&&k===n-1?' odd':'')+'"><h3>'+p[o]+'</h3><p>'+p[o+1]+'</p></li>'}).join('')+'</ul></div></section>'}).join('');
  $('#jump').innerHTML=CATS.map(function(c){return '<a href="#'+c.id+'" style="--c:'+c.c+'"><i></i>'+c[lang][0]+'</a>'}).join('');
  $('#flist').innerHTML=CATS.map(function(c){return '<li><a href="#'+c.id+'">'+c[lang][0]+'</a></li>'}).join('');
  ['.m1','.m2'].forEach(function(s,i){var h=AREAS[lang][i].map(function(a){return '<span>'+a+'</span>'}).join('');$(s).innerHTML=h+h+h});
@@ -353,10 +362,10 @@ function motion(){
   gsap.timeline({defaults:{ease:'power4.out'}}).from('.phero .label,.phero h1,.phero .lead,.phero .cta',{y:36,opacity:0,duration:1,stagger:.1}).from('#pword',{yPercent:30,opacity:0,duration:1.2},.1);
   gsap.to('#pword',{yPercent:12,ease:'none',scrollTrigger:{trigger:'#phero',start:'top top',end:'bottom top',scrub:true}});
   $$('.cat').forEach(function(s){
-   gsap.from(s.querySelectorAll('.cl>*'),{y:34,opacity:0,duration:.9,stagger:.08,ease:'power3.out',scrollTrigger:{trigger:s,start:'top 78%',once:true}});
-   gsap.from(s.querySelector('.pic'),{clipPath:'inset(0 0 100% 0)',duration:1.1,ease:'power4.inOut',scrollTrigger:{trigger:s,start:'top 78%',once:true}});
-   gsap.fromTo(s.querySelector('.pic img'),{yPercent:-5},{yPercent:5,ease:'none',scrollTrigger:{trigger:s.querySelector('.pic'),start:'top bottom',end:'bottom top',scrub:true}});
-   gsap.from(s.querySelectorAll('.pest'),{y:30,opacity:0,duration:.8,stagger:.09,ease:'power3.out',scrollTrigger:{trigger:s.querySelector('.pests'),start:'top 88%',once:true}});
+   gsap.fromTo(s.querySelector('.ch img'),{yPercent:-6},{yPercent:6,ease:'none',scrollTrigger:{trigger:s.querySelector('.ch'),start:'top bottom',end:'bottom top',scrub:true}});
+   gsap.from(s.querySelectorAll('.ch .in>*'),{y:40,opacity:0,duration:1,stagger:.1,ease:'power3.out',scrollTrigger:{trigger:s.querySelector('.ch'),start:'top 70%',once:true}});
+   gsap.from(s.querySelectorAll('.cl>*'),{y:30,opacity:0,duration:.9,stagger:.08,ease:'power3.out',scrollTrigger:{trigger:s.querySelector('.cbody'),start:'top 82%',once:true}});
+   gsap.from(s.querySelectorAll('.pest'),{y:44,opacity:0,duration:.9,stagger:.1,ease:'power3.out',scrollTrigger:{trigger:s.querySelector('.pests'),start:'top 88%',once:true}});
   });
   gsap.from('.band>*',{y:40,opacity:0,duration:1,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'.band',start:'top 86%',once:true}});
   $$('.contact>div,.contact>form').forEach(function(e){gsap.from(e,{y:40,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:e,start:'top 86%',once:true}})});
