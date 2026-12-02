@@ -322,22 +322,23 @@ var AREAS={en:[['Kato Paphos','Chloraka','Peyia','Polis','Kissonerga','Tala','Me
 
 var U=function(id,w){return 'https://images.unsplash.com/photo-'+id+'?w='+(w||900)+'&q=75&auto=format&fit=crop'};
 /* one photo per service, in CATS order */
-var SPIC=['1694473485074-b3a09b5c3b5c','1717584997221-c1e1a31efdf9','1729294428628-6d97177fd053','1624116518496-993146f67f4a','1562123404-528b41e573a0','1788768335525-587e55fd6394'];
+var PI=function(i,w){return i===0?'crawl.webp':i===3?'rat.webp':U(SPIC[i],w)};
+var SPIC=['1694473485074-b3a09b5c3b5c','1717584997221-c1e1a31efdf9','1729294428628-6d97177fd053','1624116518496-993146f67f4a','1562123404-528b41e573a0','1618753032450-91298b72a9e0'];
 /* wave: photo, service index, name */
-var WAVE=[['1611773236409-f3ee161007a1',0,'Cockroaches','Κατσαρίδες'],['1630403641291-1babc7004693',0,'Ants','Μυρμήγκια'],['1717584997221-c1e1a31efdf9',1,'Mosquitoes','Κουνούπια'],['1729294428628-6d97177fd053',2,'Bed bugs','Κοριοί'],['1718345641213-80cfe1424084',3,'Rodents','Τρωκτικά'],['1562123404-528b41e573a0',4,'Woodworm','Σαράκι'],['1788768335525-587e55fd6394',5,'Pigeons','Περιστέρια']];
+var WAVE=[['1611773236409-f3ee161007a1',0,'Cockroaches','Κατσαρίδες'],['1630403641291-1babc7004693',0,'Ants','Μυρμήγκια'],['1717584997221-c1e1a31efdf9',1,'Mosquitoes','Κουνούπια'],['1729294428628-6d97177fd053',2,'Bed bugs','Κοριοί'],['1718345641213-80cfe1424084',3,'Rodents','Τρωκτικά'],['1562123404-528b41e573a0',4,'Woodworm','Σαράκι'],['1618753032450-91298b72a9e0',5,'Pigeons','Περιστέρια']];
 function T(en,el){return lang==='el'?el:en}
 
 /* services */
 var list=$('#list'),stage=$('#stage'),z=1;
 function lists(){
  list.innerHTML=CATS.map(function(c,i){var d=c[lang],on=i===sel;
-  return '<div class="row'+(on?' on':'')+'" data-i="'+i+'"><button type="button" aria-expanded="'+on+'"><h3>'+d[0]+'</h3><span class="plus"></span></button><div class="more"><div><div class="in"><img class="ph" loading="lazy" alt="" src="'+U(SPIC[i],700)+'"><p class="who">'+d[1]+'</p><small>'+T('Signs to look for','Σημάδια')+'</small><ul>'+d[2].map(function(s){return '<li>'+s+'</li>'}).join('')+'</ul><a class="btn" href="#contact">'+T('Book a visit','Κλείστε επίσκεψη')+'</a></div></div></div></div>'}).join('');
+  return '<div class="row'+(on?' on':'')+'" data-i="'+i+'"><button type="button" aria-expanded="'+on+'"><h3>'+d[0]+'</h3><span class="plus"></span></button><div class="more"><div><div class="in"><img class="ph" loading="lazy" alt="" src="'+PI(i,700)+'"><p class="who">'+d[1]+'</p><small>'+T('Signs to look for','Σημάδια')+'</small><ul>'+d[2].map(function(s){return '<li>'+s+'</li>'}).join('')+'</ul><a class="btn" href="#contact">'+T('Book a visit','Κλείστε επίσκεψη')+'</a></div></div></div></div>'}).join('');
  $('#flist').innerHTML=CATS.map(function(c,i){return '<li><a href="services.html#'+c.id+'" data-go="'+i+'">'+c[lang][0]+'</a></li>'}).join('');
  ['.m1','.m2'].forEach(function(s,i){var h=AREAS[lang][i].map(function(a){return '<span>'+a+'</span>'}).join('');$(s).innerHTML=h+h+h});
  $('#wrow').querySelectorAll('.wp').forEach(function(p,k){var w=WAVE[k],n=T(w[2],w[3]);p.querySelector('h3').textContent=n;p.querySelector('.wp-hit').setAttribute('aria-label',n);p.querySelector('.wp-go').textContent=T('Book','Κράτηση')});
 }
 function picture(i,now){
- var im=new Image();im.alt='';im.src=U(SPIC[i],1100);im.style.zIndex=++z;stage.appendChild(im);
+ var im=new Image();im.alt='';im.src=PI(i,1100);im.style.zIndex=++z;stage.appendChild(im);
  while(stage.children.length>2)stage.removeChild(stage.firstChild);
  if(window.gsap&&!still&&!now){gsap.fromTo(im,{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0% 0 0 0)',duration:.8,ease:'power4.inOut'});gsap.fromTo(im,{scale:1.18},{scale:1,duration:1.2,ease:'power3.out'})}
 }

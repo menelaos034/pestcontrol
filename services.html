@@ -184,23 +184,24 @@ form input:focus,form textarea:focus{border-color:var(--ink);outline:0}
 
 html{scroll-behavior:smooth}
 .phero{position:relative;overflow:hidden;background:var(--red);color:#fff;padding:148px var(--pad) 0;min-height:min(92svh,800px);display:flex;flex-direction:column;isolation:isolate}
+.phero .hbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.24;mix-blend-mode:luminosity;z-index:-1;pointer-events:none}
 .phero .label{color:rgba(255,255,255,.75)}
 .phero h1{font-size:clamp(40px,6.2vw,96px);max-width:13em;margin-top:18px}
 .phero p.lead{margin-top:22px;max-width:34em;font-size:clamp(18px,1.5vw,21px);opacity:.92}
 .phero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
 .phero .btn{background:#fff;color:var(--ink)}.phero .btn:hover{background:var(--ink);color:#fff}
 .phero .btn.ghost{background:none;color:#fff}.phero .btn.ghost:hover{background:#fff;color:var(--ink)}
-.pword{margin-top:auto;padding-top:40px;text-align:center;font-weight:600;letter-spacing:-.055em;line-height:.9;white-space:nowrap;color:#f6efe6;user-select:none;transform:translateY(7%)}
+.pword{margin:auto calc(16px - var(--pad)) 0 auto;width:max-content;align-self:flex-end;padding-top:40px;text-align:right;font-weight:600;letter-spacing:-.055em;line-height:.84;white-space:nowrap;color:rgba(246,239,230,.17);user-select:none;padding-bottom:.04em;pointer-events:none}
 .cat{scroll-margin-top:80px;background:var(--bg)}
 .cat:nth-child(odd){background:#e7e5df}
 .ch{position:relative;height:clamp(300px,40vw,500px);overflow:hidden;color:#fff;isolation:isolate;background:#2b2926}
 .ch img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;z-index:-2}
-.ch::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(15,13,12,.72),rgba(15,13,12,.15) 70%),linear-gradient(transparent 40%,rgba(15,13,12,.55))}
+.ch::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(15,13,12,.78),rgba(15,13,12,.25) 75%),linear-gradient(transparent 25%,rgba(15,13,12,.68))}
 .ch .in{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(28px,4vw,56px)}
-.no{display:flex;align-items:center;gap:10px;font-size:17px;color:rgba(255,255,255,.85)}
+.no{display:flex;align-items:center;gap:10px;font-size:17px;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.5)}
 .no::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px rgba(255,255,255,.9)}
 .ch h2{font-size:clamp(40px,6.2vw,96px);margin-top:12px;max-width:11em}
-.ch .who{margin-top:14px;max-width:34em;opacity:.9;font-size:clamp(18px,1.5vw,21px)}
+.ch .who{margin-top:14px;max-width:34em;color:#fff;opacity:1;text-shadow:0 1px 14px rgba(0,0,0,.55);font-size:clamp(18px,1.5vw,21px)}
 .cbody{display:grid;grid-template-columns:1fr 2fr;gap:clamp(32px,6vw,96px);padding:clamp(48px,6vw,88px) var(--pad) clamp(72px,9vw,128px);align-items:start}
 .cat:nth-child(even) .cbody{grid-template-columns:2fr 1fr}.cat:nth-child(even) .cl{order:2}
 .cl{position:sticky;top:164px}
@@ -239,7 +240,7 @@ html{scroll-behavior:smooth}
 </header>
 <nav class="drawer" id="drawer" aria-label="Mobile"><a href="about.html" data-el="Η εταιρεία">About</a><a href="services.html" data-el="Υπηρεσίες">Services</a><a href="index.html#how" data-el="Πώς δουλεύουμε">How it works</a><a href="contact.html" data-el="Επικοινωνία">Contact</a><a href="tel:+35799489888">99 489888</a></nav>
 <main id="top">
-<section class="phero" id="phero">
+<section class="phero" id="phero"><img class="hbg" src="work.webp" alt="" fetchpriority="low">
   <span class="label" data-el="Υπηρεσίες">Services</span>
   <h1 data-el="Ό,τι έρπει, πετά ή ροκανίζει.">Everything that crawls, flies or gnaws.</h1>
   <p class="lead" data-el="Μία σελίδα για όλες τις υπηρεσίες μας. Βρείτε το πρόβλημά σας, δείτε τι κάνουμε και καλέστε μας, όποια ώρα.">One page for everything we treat. Find your problem, see what we do, and call us any time.</p>
@@ -314,7 +315,7 @@ var AREAS={en:[['Kato Paphos','Chloraka','Peyia','Polis','Kissonerga','Tala','Me
 
 var U=function(id,w){return 'https://images.unsplash.com/photo-'+id+'?w='+(w||900)+'&q=75&auto=format&fit=crop'};
 var MYPIC={0:'crawl.webp',3:'rat.webp'};
-var SPIC=['1694473485074-b3a09b5c3b5c','1717584997221-c1e1a31efdf9','1729294428628-6d97177fd053','1624116518496-993146f67f4a','1562123404-528b41e573a0','1788768335525-587e55fd6394'];
+var SPIC=['1694473485074-b3a09b5c3b5c','1717584997221-c1e1a31efdf9','1729294428628-6d97177fd053','1624116518496-993146f67f4a','1562123404-528b41e573a0','1618753032450-91298b72a9e0'];
 /* every pest inside its category: [name, text, όνομα, κείμενο] */
 var PESTS={
  crawl:[['Cockroaches','They hide by day in kitchens, drains and behind appliances. We treat the hiding places, not just what you can see.','Κατσαρίδες','Κρύβονται τη μέρα σε κουζίνες, αποχετεύσεις και πίσω από συσκευές. Θεραπεύουμε τα σημεία που κρύβονται, όχι μόνο ό,τι φαίνεται.'],
@@ -344,7 +345,7 @@ function render(){
  ['.m1','.m2'].forEach(function(s,i){var h=AREAS[lang][i].map(function(a){return '<span>'+a+'</span>'}).join('');$(s).innerHTML=h+h+h});
 }
 var hero=$('#phero'),pw=$('#pword');
-function fitWord(){pw.style.fontSize='100px';pw.style.display='inline-block';pw.style.width='auto';var w=pw.getBoundingClientRect().width;pw.style.display='';pw.style.width='';pw.style.fontSize=(hero.clientWidth*.9*100/w)+'px'}
+function fitWord(){pw.style.fontSize='100px';var w=pw.getBoundingClientRect().width;pw.style.fontSize=(hero.clientWidth*.4*100/w)+'px'}
 var mark=$('#mark'),giant=mark.firstElementChild,touched=0;
 function fitMark(){giant.style.fontSize='100px';giant.style.display='inline-block';var w=giant.getBoundingClientRect().width;giant.style.display='';giant.style.fontSize=(mark.clientWidth*99/w)+'px'}
 mark.addEventListener('pointermove',function(e){touched=Date.now();var r=mark.getBoundingClientRect();mark.style.setProperty('--mx',(e.clientX-r.left)+'px');mark.style.setProperty('--my',(e.clientY-r.top)+'px')});
@@ -353,8 +354,7 @@ function motion(){
  if(!window.gsap||still)return;
  gsap.registerPlugin(ScrollTrigger);
  ctx=gsap.context(function(){
-  gsap.timeline({defaults:{ease:'power4.out'}}).from('.phero .label,.phero h1,.phero .lead,.phero .cta',{y:36,opacity:0,duration:1,stagger:.1}).from('#pword',{yPercent:30,opacity:0,duration:1.2},.1);
-  gsap.to('#pword',{yPercent:12,ease:'none',scrollTrigger:{trigger:'#phero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.timeline({defaults:{ease:'power4.out'}}).from('.phero .label,.phero h1,.phero .lead,.phero .cta',{y:36,opacity:0,duration:1,stagger:.1}).from('#pword',{yPercent:20,opacity:0,duration:1.4},.1);
   $$('.cat').forEach(function(s){
    gsap.fromTo(s.querySelector('.ch img'),{yPercent:-6},{yPercent:6,ease:'none',scrollTrigger:{trigger:s.querySelector('.ch'),start:'top bottom',end:'bottom top',scrub:true}});
    gsap.from(s.querySelectorAll('.ch .in>*'),{y:40,opacity:0,duration:1,stagger:.1,ease:'power3.out',scrollTrigger:{trigger:s.querySelector('.ch'),start:'top 70%',once:true}});
@@ -391,7 +391,7 @@ addEventListener('scroll',spy,{passive:true});
 $$('#form,#cbform').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();f.querySelector('.sent').textContent=T('Design preview: nothing was sent.','Προεπισκόπηση σχεδίου: δεν στάλθηκε τίποτα.')})});
 render();
 function layout(){fitWord();fitMark();spy()}
-addEventListener('resize',layout);layout();motion();
+addEventListener('resize',layout);layout();if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load("600 100px 'Inter Tight'"),document.fonts.load("600 100px 'Inter Tight'",'Ελληνικά')]).then(function(){layout();refresh()});motion();
 requestAnimationFrame(tick);
 function refresh(){if(window.ScrollTrigger&&!still)ScrollTrigger.refresh()}
 if(document.fonts)document.fonts.ready.then(function(){layout();refresh()});

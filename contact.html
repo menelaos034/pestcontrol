@@ -190,7 +190,7 @@ html{scroll-behavior:smooth}
 .phero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
 .phero .btn{background:#fff;color:var(--ink)}.phero .btn:hover{background:var(--ink);color:#fff}
 .phero .btn.ghost{background:none;color:#fff}.phero .btn.ghost:hover{background:#fff;color:var(--ink)}
-.pword{margin-top:auto;padding-top:40px;text-align:center;font-weight:600;letter-spacing:-.055em;line-height:.9;white-space:nowrap;color:#f6efe6;user-select:none;transform:translateY(7%)}
+.pword{margin:auto calc(16px - var(--pad)) 0 auto;width:max-content;align-self:flex-end;padding-top:40px;text-align:right;font-weight:600;letter-spacing:-.055em;line-height:.84;white-space:nowrap;color:rgba(246,239,230,.17);user-select:none;padding-bottom:.04em;pointer-events:none}
 .band{margin:0 10px;border-radius:22px;background:var(--ink);color:#fff;padding:clamp(56px,7vw,104px) var(--pad);display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end;margin-top:clamp(64px,8vw,120px)}
 .band h2{font-size:clamp(34px,4.6vw,64px);max-width:12em}
 .band p{margin-top:16px;color:#b9b5ad;max-width:30em}
@@ -335,7 +335,7 @@ function render(){
  ['.m1','.m2'].forEach(function(s,i){var h=AREAS[lang][i].map(function(a){return '<span>'+a+'</span>'}).join('');$(s).innerHTML=h+h+h});
 }
 var hero=$('#phero'),pw=$('#pword');
-function fitWord(){pw.style.fontSize='100px';pw.style.display='inline-block';pw.style.width='auto';var w=pw.getBoundingClientRect().width;pw.style.display='';pw.style.width='';pw.style.fontSize=(hero.clientWidth*.9*100/w)+'px'}
+function fitWord(){pw.style.fontSize='100px';var w=pw.getBoundingClientRect().width;pw.style.fontSize=(hero.clientWidth*.4*100/w)+'px'}
 var mark=$('#mark'),giant=mark.firstElementChild,touched=0;
 function fitMark(){giant.style.fontSize='100px';giant.style.display='inline-block';var w=giant.getBoundingClientRect().width;giant.style.display='';giant.style.fontSize=(mark.clientWidth*99/w)+'px'}
 mark.addEventListener('pointermove',function(e){touched=Date.now();var r=mark.getBoundingClientRect();mark.style.setProperty('--mx',(e.clientX-r.left)+'px');mark.style.setProperty('--my',(e.clientY-r.top)+'px')});
@@ -344,8 +344,7 @@ function motion(){
  if(!window.gsap||still)return;
  gsap.registerPlugin(ScrollTrigger);
  ctx=gsap.context(function(){
-  gsap.timeline({defaults:{ease:'power4.out'}}).from('.phero .label,.phero h1,.phero .lead,.phero .cta',{y:36,opacity:0,duration:1,stagger:.1}).from('#pword',{yPercent:30,opacity:0,duration:1.2},.1);
-  gsap.to('#pword',{yPercent:12,ease:'none',scrollTrigger:{trigger:'#phero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.timeline({defaults:{ease:'power4.out'}}).from('.phero .label,.phero h1,.phero .lead,.phero .cta',{y:36,opacity:0,duration:1,stagger:.1}).from('#pword',{yPercent:20,opacity:0,duration:1.4},.1);
   gsap.from('.way',{y:40,opacity:0,duration:.9,stagger:.1,ease:'power3.out',scrollTrigger:{trigger:'.ways',start:'top 88%',once:true}});
   gsap.from('.info>div',{y:34,opacity:0,duration:.9,stagger:.1,ease:'power3.out',scrollTrigger:{trigger:'.info',start:'top 88%',once:true}});
   gsap.from('.step',{y:40,opacity:0,duration:.9,stagger:.1,ease:'power3.out',scrollTrigger:{trigger:'.steps',start:'top 86%',once:true}});
@@ -376,7 +375,7 @@ addEventListener('scroll',spy,{passive:true});
 $$('#form,#cbform').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();f.querySelector('.sent').textContent=T('Design preview: nothing was sent.','Προεπισκόπηση σχεδίου: δεν στάλθηκε τίποτα.')})});
 render();
 function layout(){fitWord();fitMark();spy()}
-addEventListener('resize',layout);layout();motion();
+addEventListener('resize',layout);layout();if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load("600 100px 'Inter Tight'"),document.fonts.load("600 100px 'Inter Tight'",'Ελληνικά')]).then(function(){layout();refresh()});motion();
 requestAnimationFrame(tick);
 function refresh(){if(window.ScrollTrigger&&!still)ScrollTrigger.refresh()}
 if(document.fonts)document.fonts.ready.then(function(){layout();refresh()});
