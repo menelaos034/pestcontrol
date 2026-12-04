@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACSklEQVR4XsVXO2sUURg99+4uO3lAfIBJxJR5IAiCYCfY+B/SRNKlTJXGUrAUO+tAIA9IIGJhoU0KBUtRBA2pDEQ0kM1jZx8zc2/47p3dTCaT3LtXd+fAwM7MMud85zv3uzMMGfg1MiGzrv8rxn7/ZOlnnLvQLeI0kkJ462avyAlJLiWgl+TpgtsO5AWWR/VJFE2V39n7YfoLEEWI/u4j+Pod1ZUN1N69BxgDpHkxGR2wEpBCdWkVB8+eA2FkFO+eAXo4HUJoEqo2itQxMDONoYV5IznBXUCxAHVwrsnJ8kJ8LgQG52atBBgzkAUZBKgurUH6NXhPHqM0OX4mgoQwBlYuWwnoLANxpeLoGHv3H0HWauDXr2H4wyYKoyNaBDkSt2T39pRRhFsLGFPE1AJxUEF965NugTCnPg03AQRBAZSq79L3jZVeBqcMKIebQXsFlO7d1c+/sNeZ4SSAcY7C6DCY52Hw6TTKDx9oMbQKWrAYQoTOBFCfqdCBftx6u6rT7nmashU+As2DpJgr0JmABFhfnz5LkkkJGUZgpSL89TdX8bbhLEAGoXaDXKGJyJlygcgbHz+jQqPYAs4CiCiN6M8+/JV1HL16DdloWNB3moF4EMlmE9XFZYjjE0UiKocIt3fQ/PJN/Y6tsdoNnRyQ9ToOX7xUQi6AwkcrwnIVOA4iBn7zhpqEqhW0KREx5YFCaUlOcHJApz9U4ZOWLx6XwdGB/wfjbtht5O4Az/pc6hWIO38HqNo8XGhxth3opYgkV+YrRLe+lrKKPAUxmdg9keidyQAAAABJRU5ErkJggg==">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="theme-color" content="#c9241c">
+<title>Panic Pest Control — homepage v5 preview</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+
+:root{--red:#c9241c;--ink:#151413;--bg:#f5f4f1;--mute:#6e6b66;--line:#dedbd4;--pad:max(20px,calc((100% - 1240px)/2));--r:14px;--ease:cubic-bezier(.2,.7,.2,1);--grad:radial-gradient(90% 130% at 27% -15%,#c4251c 0%,#8b1a14 48%,#62110e 78%)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip}
+body{font-family:'Inter Tight',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:19px;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button,input,textarea{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+h1,h2,h3{font-weight:500;line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
+h2{font-size:clamp(38px,5vw,68px)}
+img{display:block;max-width:100%}
+.sec{padding:clamp(72px,8.5vw,128px) var(--pad)}
+.label{display:block;font-size:clamp(20px,1.7vw,24px);color:var(--mute)}
+.head{display:block;margin-bottom:clamp(36px,4.5vw,64px)}
+.intro .head{display:grid;grid-template-columns:1fr 2fr;gap:24px;align-items:start}
+.head .label{padding-top:8px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:58px;padding:0 32px;border-radius:99px;background:var(--ink);color:#fff;font-weight:500;font-size:19px;white-space:nowrap;transition:background .3s,color .3s,transform .3s}
+.btn:hover{transform:translateY(-2px);background:var(--red)}
+.btn.light{background:#fff;color:var(--ink)}.btn.light:hover{background:var(--ink);color:#fff}
+.btn.ghost{background:none;color:inherit;box-shadow:inset 0 0 0 1px currentColor}.btn.ghost:hover{background:#fff;color:var(--ink);box-shadow:none}
+
+header{position:fixed;z-index:40;inset:0 0 auto;height:76px;display:flex;align-items:center;gap:28px;padding:0 var(--pad);color:#fff;border-bottom:1px solid transparent;transition:background .35s,color .35s,border-color .35s}
+header.solid{background:rgba(245,244,241,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink);border-color:var(--line)}
+.logo{font-weight:600;font-size:22px;letter-spacing:-.03em;margin-right:auto;white-space:nowrap}
+.logo{display:block;line-height:0}.logo img{height:44px;width:auto;display:block;filter:brightness(0) invert(1);transition:filter .35s}header.solid .logo img{filter:none}
+header nav{display:flex;gap:32px;margin-right:auto;font-size:18px;white-space:nowrap}
+header nav a{opacity:.92;transition:opacity .2s}header nav a:hover{opacity:1}
+.lang{display:flex;font-size:19px;font-weight:500}.lang button{padding:8px 7px;opacity:.5}.lang button[aria-pressed=true]{opacity:1}
+header .tel{font-size:19px;font-weight:500;white-space:nowrap}
+header .btn{min-height:50px;padding:0 26px;background:#fff;color:var(--ink)}header.solid .btn{background:var(--ink);color:#fff}header .btn:hover{background:var(--red);color:#fff}
+.burger{display:none;width:40px;height:40px;place-content:center;gap:7px}.burger i{display:block;width:22px;height:1.5px;background:currentColor}
+.drawer{position:fixed;z-index:39;inset:0;background:var(--bg);padding:104px 22px 32px;display:flex;flex-direction:column;font-size:30px;font-weight:500;letter-spacing:-.02em;visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s}
+.drawer a{padding:14px 0;border-bottom:1px solid var(--line)}.drawer.open{visibility:visible;opacity:1}
+body.menu header{background:var(--bg);color:var(--ink)}body.menu header .btn{background:var(--ink);color:#fff}
+
+/* hero */
+.hero{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;color:#fff;background:var(--grad);isolation:isolate}
+.vbg,.man{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.vbg{z-index:0;opacity:.26;mix-blend-mode:luminosity}.man{z-index:2}
+.word{position:absolute;z-index:1;left:0;right:0;top:92px;text-align:center;font-size:17vw;font-weight:600;letter-spacing:-.055em;line-height:1;white-space:nowrap;color:#f6efe6;user-select:none}
+.hero::after{content:"";position:absolute;z-index:3;inset:auto 0 0;height:46%;background:linear-gradient(transparent,rgba(110,14,10,.78));pointer-events:none}
+@media(min-width:1001px){.hero::after{z-index:1}}
+.copy{position:absolute;z-index:4;left:var(--pad);bottom:clamp(28px,6vh,64px);width:min(440px,calc(100% - 40px))}
+.copy h1{font-size:clamp(34px,min(3.6vw,6.4vh),52px)}
+.copy p{margin-top:14px;opacity:.9;max-width:36ch}
+.copy .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.facts{position:absolute;z-index:4;right:var(--pad);bottom:clamp(28px,6vh,64px);font-size:19px;text-align:right;line-height:1.7;opacity:.9}
+
+.intro .big{grid-column:2;font-size:clamp(28px,3.3vw,46px);line-height:1.22;letter-spacing:-.025em;font-weight:500;max-width:22em}
+.intro .head{margin-bottom:0}
+.w{display:inline-block}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:clamp(56px,7vw,104px)}
+.stat{border-top:1px solid var(--line);padding-top:20px}
+.stat strong{display:block;font-size:clamp(34px,4vw,56px);font-weight:500;letter-spacing:-.04em;line-height:1.1}
+.stat span{display:block;color:var(--mute);font-size:19px;margin-top:6px}
+
+/* services */
+.svc{padding-top:0}
+.sgrid{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(32px,6vw,96px);align-items:start}
+.list{border-top:1px solid var(--line)}
+.row{border-bottom:1px solid var(--line)}
+.row h3{font-size:clamp(26px,2.8vw,38px)}
+.row>button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:20px;padding:26px 0;text-align:left;transition:padding .35s var(--ease),color .25s}
+.row>button:hover{padding-left:10px}
+.row h3 button,.row i{font-style:normal}
+.plus{position:relative;flex:none;width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line);transition:background .3s,transform .4s var(--ease)}
+.plus::before,.plus::after{content:"";position:absolute;left:12px;right:12px;top:17.5px;height:1px;background:currentColor}.plus::after{transform:rotate(90deg);transition:transform .3s}
+.row.on .plus{background:var(--red);color:#fff;box-shadow:none}.row.on .plus::after{transform:rotate(0)}
+.more{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .5s var(--ease),visibility .5s}
+.more>div{overflow:hidden}
+.row.on .more{grid-template-rows:1fr;visibility:visible}
+.in{padding-bottom:30px}
+.in .who{color:var(--mute)}
+.in small{display:block;margin:20px 0 8px;font-size:19px;color:var(--mute)}
+.in ul{list-style:none}.in li{padding-left:20px;position:relative}.in li::before{content:"";position:absolute;left:2px;top:.72em;width:8px;height:1px;background:var(--red)}
+.in .btn{margin-top:22px;min-height:54px}
+.in .ph{display:none}
+.stage{position:sticky;top:104px;height:min(620px,calc(100vh - 136px));border-radius:var(--r);overflow:hidden;background:#d9d6cf}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* wave */
+.wavesec{background:var(--ink);color:#fff;padding:clamp(88px,10vw,148px) 0;overflow:hidden}
+.wavesec .head{padding:0 var(--pad)}.wavesec .label,.wavesec .head p{color:#a5a19a}
+.wavesec .head p{margin-top:16px;max-width:40ch}
+.wrow{display:flex;gap:8px;height:min(70vh,540px);padding:0 var(--pad)}
+.wp{position:relative;flex:1 1 0;min-width:0;border-radius:var(--r);overflow:hidden;background:#2b2926}
+.wp-hit{position:absolute;inset:0;width:100%;height:100%}
+.wp-hit img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.75);transition:filter .6s,transform 1s var(--ease)}
+.wp.on .wp-hit img{filter:none;transform:scale(1.03)}
+.wp-cap{position:absolute;left:0;right:0;bottom:0;padding:48px 22px 20px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;background:linear-gradient(transparent,rgba(0,0,0,.7));opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;pointer-events:none}
+.wp.on .wp-cap{opacity:1;visibility:visible}
+.wp-cap h3{font-size:clamp(20px,2.2vw,30px);white-space:nowrap}
+.wp-go{pointer-events:auto;min-height:38px;padding:0 16px;font-size:19px}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.step{border-top:1px solid var(--ink);padding-top:22px}
+.step b{display:block;font-weight:400;color:var(--red);font-size:19px;margin-bottom:22px}
+.step h3{font-size:26px;margin-bottom:10px}.step p{color:var(--mute);max-width:32ch}
+
+.areas{padding:0 0 clamp(72px,8.5vw,128px);overflow:hidden}
+.mq{display:flex;width:max-content;font-size:clamp(30px,4.4vw,60px);font-weight:500;letter-spacing:-.03em;white-space:nowrap;line-height:1.4;will-change:transform}
+.mq span{padding:0 .45em}.mq span::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-left:.9em;vertical-align:middle}
+.mq.m2{color:#b5b1a9}
+
+.quotes{padding-top:0}
+.qg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.qg{grid-template-columns:repeat(3,1fr)}
+.q{background:#fff;border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:20px;justify-content:flex-start}
+.q p{font-size:19px;line-height:1.45;color:var(--ink);margin-bottom:auto;padding-bottom:20px}.q footer{font-size:19px;display:flex;flex-direction:column;color:var(--mute)}.q footer b{color:var(--ink);font-weight:500}
+.stars{color:#f5a623;letter-spacing:.08em;font-size:19px;line-height:1}
+.grow{display:flex;justify-content:space-between;align-items:center;gap:16px 24px;flex-wrap:wrap;margin:0 0 32px}.grow .gsum{margin:0}
+.gsum{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 28px;font-size:19px}.gsum strong{font-size:28px;font-weight:500;letter-spacing:-.03em}
+.gall{margin:0}
+
+.contact{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,8vw,128px);border-top:1px solid var(--line);background:var(--bg)}
+.contact>picture{display:contents}
+.cbg{position:absolute;z-index:0;left:0;top:-8%;width:100%;height:116%;object-fit:cover;filter:grayscale(1);opacity:.14;scale:-1 1;pointer-events:none}
+.contact>div,.contact>form{position:relative;z-index:1}
+.contact>div p{color:var(--ink)!important}
+.contact form label{color:var(--ink)}
+.contact form input,.contact form textarea{border-color:#6e6b66!important}
+.contact .num{display:inline-block;margin-top:32px;font-size:clamp(40px,5.4vw,76px);font-weight:500;letter-spacing:-.04em;line-height:1.1;color:var(--red)}
+.contact>div p{margin-top:8px}
+form label{display:block;font-size:19px;color:var(--mute);margin-bottom:22px}
+form input:not([type=tel].cbi),form textarea{display:block;width:100%;background:none;border:0;border-bottom:1px solid #bdb9b1;border-radius:0;padding:8px 0 10px;font-size:18px;color:var(--ink);resize:vertical}
+form input:focus,form textarea:focus{border-color:var(--ink);outline:0}
+.sent{font-size:19px;margin-top:12px;min-height:1.4em}
+
+/* footer */
+.foot{margin:0;border-radius:28px 28px 0 0;background:var(--ink);color:#fff;padding:clamp(48px,6vw,88px) var(--pad) 0;overflow:hidden}
+.fg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
+.foot h4{font-size:19px;font-weight:400;color:#8f8b84;margin-bottom:16px}
+.foot ul{list-style:none;font-size:19px;line-height:2.1}.foot ul a:hover{color:#ff6a5e}
+.fcall small{display:block;color:#8f8b84;font-size:19px}
+.fcall .tel{display:block;font-size:clamp(34px,3.6vw,48px);font-weight:500;letter-spacing:-.04em;margin:6px 0}
+.fcall ul{margin-top:20px}
+.cb{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;margin-top:56px;padding:20px 24px;border-radius:var(--r);background:#211f1d}
+.cb p small{display:block;color:#8f8b84;font-size:19px}
+.cb form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:0 1 440px}
+.cb input{flex:1 1 0;min-width:0;height:48px;border:0;border-radius:99px;background:#2e2b29;color:#fff;padding:0 20px}
+.cb .sent{flex-basis:100%;margin:0}.cb .sent:empty{display:none}
+.cr{display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px}.cr .ab{display:inline-flex;opacity:.85;transition:opacity .25s}.cr .ab:hover{opacity:1}.cr .ab img{height:20px;width:auto;display:block}
+.legal{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;margin-top:36px;color:#8f8b84;font-size:19px}
+.social{display:flex;gap:8px}.social a{width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1px #3a3734;display:grid;place-items:center;color:#fff}.social a:hover{background:var(--red);box-shadow:none}.social svg{width:17px;height:17px}
+.mark{--mx:50%;--my:50%;margin-top:40px;padding-bottom:.4vw;text-align:center}
+.giant{font-size:12vw;font-weight:600;letter-spacing:-.055em;line-height:1.1;white-space:nowrap;color:transparent;background:radial-gradient(circle 280px at var(--mx) var(--my),#ff5346,transparent 100%),linear-gradient(#33302d,#33302d);-webkit-background-clip:text;background-clip:text}
+
+.wa{position:fixed;z-index:30;right:16px;bottom:16px;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.wa svg{width:28px;height:28px}
+.fly{position:absolute;z-index:5;left:0;top:0;width:clamp(88px,8vw,112px);pointer-events:none;will-change:transform,opacity}
+.fly img{width:100%;height:auto;transform:scaleX(-1);filter:drop-shadow(0 12px 10px rgba(0,0,0,.3))}
+.fly::before{content:'';position:absolute;left:50%;top:50%;width:230%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.75),rgba(255,255,255,.3) 55%,transparent);transform:translate(-50%,-50%) scale(var(--ms,.5));opacity:var(--mist,0)}
+.fly img{position:relative}
+.fly.dead img{filter:saturate(.35) brightness(.85) drop-shadow(0 4px 3px rgba(0,0,0,.45))}
+
+@media(min-width:1001px){:root{--pad:max(104px,calc((100% - 1240px)/2))}}
+@media(max-width:1200px){header nav,header .tel{display:none}.logo{margin-right:auto}.burger{display:grid}}
+@media(max-width:1000px){
+ .head,.sgrid,.contact{grid-template-columns:1fr}.intro .head{grid-template-columns:1fr}.intro .big{grid-column:1;max-width:none;width:100%}.head .label{padding-top:0}
+ .stage{display:none}.in .ph{display:block;width:100%;height:220px;object-fit:cover;border-radius:var(--r);margin-bottom:18px;background:#d9d6cf}
+ .stats,.fg{grid-template-columns:1fr 1fr}.fcall{grid-column:1/-1}
+ .steps,.qg{grid-template-columns:1fr}.step b{margin-bottom:20px}
+ .facts{display:none}.fly{width:50px}
+ .word{top:108px}
+ .hero::after{height:48%;background:linear-gradient(transparent,var(--red) 62%)}
+}
+@media(max-width:700px){
+ header{gap:12px}.mark{padding-bottom:76px}header .btn{display:none}
+ .copy .btn{min-height:52px;padding:0 24px}
+ .wrow{flex-direction:column;height:660px}
+ .wp-cap{padding:30px 16px 14px}
+}
+@media(max-height:700px) and (min-width:1001px){.copy p{display:none}}
+@media(min-width:1001px) and (max-width:1750px){.facts{bottom:136px}}
+@media(min-width:1201px) and (max-width:1360px){header nav{gap:20px;font-size:19px}}
+@media(min-width:1001px) and (max-width:1200px){.copy{width:min(330px,31vw)}.copy h1{font-size:34px}.copy .cta .btn{padding:0 16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <a class="logo" href="#top" aria-label="Panic Pest Control"><img src="data:image/webp;base64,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" alt="Panic Pest Control" width="243" height="116"></a>
+  <nav aria-label="Main"><a href="about.html" data-el="Η εταιρεία">About</a><a href="services.html" data-el="Υπηρεσίες">Services</a><a href="#how" data-el="Πώς δουλεύουμε">How it works</a><a href="contact.html" data-el="Επικοινωνία">Contact</a></nav>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="el" aria-pressed="false">ΕΛ</button></div>
+  <a class="tel" href="tel:+35799489888">99 489888</a>
+  <a class="btn" href="#contact" data-el="Δωρεάν προσφορά">Free quote</a>
+  <button type="button" class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+</header>
+<nav class="drawer" id="drawer" aria-label="Mobile"><a href="about.html" data-el="Η εταιρεία">About</a><a href="services.html" data-el="Υπηρεσίες">Services</a><a href="#how" data-el="Πώς δουλεύουμε">How it works</a><a href="contact.html" data-el="Επικοινωνία">Contact</a><a href="tel:+35799489888">99 489888</a></nav>
+
+<main id="top">
+<section class="hero" id="hero">
+  <canvas class="vbg" id="vbg" aria-hidden="true"></canvas>
+  <div class="word" aria-hidden="true" data-el="Απεντόμωση">Pest Control</div>
+  <canvas class="man" id="man" role="img" aria-label="Panic technician at work"></canvas>
+  <div class="fly" id="fly" aria-hidden="true"><img alt="" width="220" height="156" src="fly.webp"></div>
+  <div class="copy" id="copy">
+    <h1 data-el="Είδατε παράσιτα; Μην πανικοβάλλεστε.">Seen a pest? Don't panic.</h1>
+    <p data-el="Απεντομώσεις με άδεια για σπίτια και επιχειρήσεις, στην Πάφο και σε όλη την Κύπρο, από το 1989.">Licensed pest control for homes and businesses in Paphos and across Cyprus, since 1989.</p>
+    <div class="cta"><a class="btn light" href="#contact" data-el="Δωρεάν προσφορά">Get a free quote</a><a class="btn ghost" href="tel:+35799489888">99 489888</a></div>
+  </div>
+  <div class="facts"><div data-el="Ραντεβού 24/7">Bookings 24/7</div><div data-el="Ελληνικά · Αγγλικά">Greek · English</div></div>
+</section>
+
+<section class="sec intro" id="about">
+  <div class="head"><span class="label" data-el="Η εταιρεία">About Panic</span>
+  <p class="big scrub" data-el="Από το 1989 κρατάμε τα παράσιτα μακριά από σπίτια, εστιατόρια και καταστήματα, με ασφαλείς μεθόδους και δουλειά που εγγυόμαστε.">Since 1989 we have kept pests out of homes, restaurants and shops, with safe, eco-friendly methods and work we guarantee.</p></div>
+  <div class="stats">
+    <div class="stat"><strong>1989</strong><span data-el="Έτος ίδρυσης">Year established</span></div>
+    <div class="stat"><strong>24/7</strong><span data-el="Ραντεβού κάθε μέρα">Bookings, any day</span></div>
+    <div class="stat"><strong data-el="1 ώρα">1 hour</strong><span data-el="Στόχος μας για άφιξη στην Πάφο">Our target to reach you in Paphos</span></div>
+    <div class="stat"><strong>2</strong><span data-el="Μιλάμε Ελληνικά και Αγγλικά">Languages: Greek and English</span></div>
+  </div>
+</section>
+
+<section class="sec svc" id="services">
+  <div class="head"><h2 data-el="Με τι ασχολούμαστε">What we treat</h2></div>
+  <div class="sgrid">
+    <div class="list" id="list"></div>
+    <div class="stage" id="stage" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="wavesec" id="spot">
+  <div class="head"><div><h2 data-el="Σας θυμίζει κάτι;">Recognise anyone?</h2><p data-el="Περάστε το ποντίκι ή πατήστε σε μια φωτογραφία και κλείστε ραντεβού.">Hover or tap a photo, then book a visit.</p></div></div>
+  <div class="wrow" id="wrow"></div>
+</section>
+
+<section class="sec" id="how">
+  <div class="head"><h2 data-el="Τρία απλά βήματα">Three simple steps</h2></div>
+  <div class="steps">
+    <div class="step"><b>1</b><h3 data-el="Καλέστε ή στείλτε μήνυμα">Call or message</h3><p data-el="Τηλέφωνο ή WhatsApp, όλο το 24ωρο, στα Ελληνικά ή στα Αγγλικά.">Phone or WhatsApp, 24/7, in Greek or English.</p></div>
+    <div class="step"><b>2</b><h3 data-el="Δωρεάν προσφορά">Free quote</h3><p data-el="Χωρίς καμία δέσμευση και σε καλές τιμές.">No obligation, and competitive prices.</p></div>
+    <div class="step"><b>3</b><h3 data-el="Η απεντόμωση">Treatment</h3><p data-el="Έχουμε άδεια από τις υγειονομικές υπηρεσίες της Κύπρου και εγγυόμαστε τη δουλειά μας.">Licensed by the Cyprus health authority, with work we guarantee.</p></div>
+  </div>
+</section>
+
+<section class="areas" aria-label="Areas">
+  <div class="mq m1"></div><div class="mq m2"></div>
+</section>
+
+<section class="sec quotes" id="clients">
+  <div class="head"><h2 data-el="Μας εμπιστεύονται">They trust us</h2></div>
+  <div class="grow">
+  <a class="gsum" href="https://share.google/HngqXgGm9oHwxzK4D" target="_blank" rel="noopener"><svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2.1 5-4.5 6.6v5.5h7.3c4.3-4 6.5-9.8 6.5-16.1z"/><path fill="#34A853" d="M24 46c6.1 0 11.2-2 14.9-5.4l-7.3-5.5c-2 1.4-4.600 2.200-7.600 2.200-5.900 0-10.800-4-12.600-9.300H3.900v5.700C7.600 41.100 15.200 46 24 46z"/><path fill="#FBBC05" d="M11.400 28c-.5-1.400-.7-2.800-.7-4.300s.3-2.900.7-4.300v-5.700H3.900C2.400 16.700 1.500 20.200 1.500 24s.9 7.300 2.400 10.300l7.500-6.300z"/><path fill="#EA4335" d="M24 10.700c3.300 0 6.300 1.100 8.700 3.400l6.500-6.500C35.200 3.900 30.100 2 24 2 15.200 2 7.600 6.900 3.900 14.100l7.500 5.700c1.800-5.300 6.700-9.100 12.600-9.100z"/></svg><strong>5.0</strong><span class="stars" aria-hidden="true">★★★★★</span><span data-el="6 κριτικές στο Google">6 reviews on Google</span></a>
+  <a class="btn gall" href="https://share.google/HngqXgGm9oHwxzK4D" target="_blank" rel="noopener" data-el="Δείτε όλες τις κριτικές στο Google">See all reviews on Google</a>
+  </div>
+  <div class="qg">
+<blockquote class="q"><div class="stars" role="img" aria-label="5 / 5">★★★★★</div><p>I called for a quote and received the same day servive. Excellent price and friendly staff. Was instructed for Do's and Dont's in a very professional manner. Thank you for the excellent job!</p><footer><b>Marina Gospodinova</b><span data-el="πριν 3 χρόνια">3 years ago</span></footer></blockquote>
+<blockquote class="q"><div class="stars" role="img" aria-label="5 / 5">★★★★★</div><p>Very professional employees with knowledge about their job, very kind and communicative, price is also very good, they came so fast! 10/10</p><footer><b>Jagoda Osińska</b><span data-el="πριν 1 χρόνο">a year ago</span></footer></blockquote>
+<blockquote class="q"><div class="stars" role="img" aria-label="5 / 5">★★★★★</div><p>I recently had the pleasure of experiencing top-notch service that combined exceptional professionalism with affordable pricing. Johnny's work was executed with precision and attention to detail, exceeding my expectations. Highly recommend!</p><footer><b>Jawad F.</b><span data-el="πριν 3 χρόνια">3 years ago</span></footer></blockquote>
+<blockquote class="q"><div class="stars" role="img" aria-label="5 / 5">★★★★★</div><p>Best services ever. Thank you guys for the immediate respond</p><footer><b>Costas Live</b><span data-el="πριν 8 μήνες">8 months ago</span></footer></blockquote>
+<blockquote class="q"><div class="stars" role="img" aria-label="5 / 5">★★★★★</div><p>THE BEST!! THANK YOU!!</p><footer><b>Lelos JDM</b><span data-el="πριν 3 χρόνια">3 years ago</span></footer></blockquote>
+<blockquote class="q"><div class="stars" role="img" aria-label="5 / 5">★★★★★</div><p>Thank you very much!! Very good service!!</p><footer><b>ΓΙΩΡΓΟΣ ΧΡΙΛΑΟΥ</b><span data-el="πριν 3 χρόνια">3 years ago</span></footer></blockquote>
+  </div>
+</section>
+
+<section class="sec contact" id="contact">
+  <picture><source media="(max-width:600px)" sizes="100vw" srcset="https://images.unsplash.com/photo-1747659629851-a92bd71149f6?q=85&amp;auto=format&amp;fit=crop&amp;w=800&amp;h=1760 800w, https://images.unsplash.com/photo-1747659629851-a92bd71149f6?q=85&amp;auto=format&amp;fit=crop&amp;w=1200&amp;h=2640 1200w, https://images.unsplash.com/photo-1747659629851-a92bd71149f6?q=85&amp;auto=format&amp;fit=crop&amp;w=1600&amp;h=3520 1600w"><source media="(max-width:1000px)" sizes="100vw" srcset="https://images.unsplash.com/photo-1747659629851-a92bd71149f6?q=85&amp;auto=format&amp;fit=crop&amp;w=1200&amp;h=1440 1200w, https://images.unsplash.com/photo-1747659629851-a92bd71149f6?q=85&amp;auto=format&amp;fit=crop&amp;w=1800&amp;h=2160 1800w, https://images.unsplash.com/photo-1747659629851-a92bd71149f6?q=85&amp;auto=format&amp;fit=crop&amp;w=2400&amp;h=2880 2400w"><img class="cbg" loading="lazy" alt="" sizes="100vw" srcset="https://images.unsplash.com/photo-1747659629851-a92bd71149f6?q=85&amp;auto=format&amp;fit=crop&amp;w=1600 1600w, https://images.unsplash.com/photo-1747659629851-a92bd71149f6?q=85&amp;auto=format&amp;fit=crop&amp;w=2400 2400w, https://images.unsplash.com/photo-1747659629851-a92bd71149f6?q=85&amp;auto=format&amp;fit=crop&amp;w=3200 3200w, https://images.unsplash.com/photo-1747659629851-a92bd71149f6?q=85&amp;auto=format&amp;fit=crop&amp;w=4000 4000w" src="https://images.unsplash.com/photo-1747659629851-a92bd71149f6?q=85&amp;auto=format&amp;fit=crop&amp;w=2400"></picture>
+  <div>
+    <h2 data-el="Πείτε μας τι είδατε.">Tell us what you saw.</h2>
+    <a class="num" href="tel:+35799489888">99 489888</a>
+    <p data-el="Όλο το 24ωρο. Δωρεάν προσφορά.">24 hours a day. Free quote.</p>
+  </div>
+  <form id="form">
+    <label><span data-el="Όνομα *">Name *</span><input required autocomplete="name"></label>
+    <label><span>Email *</span><input type="email" required autocomplete="email"></label>
+    <label><span data-el="Κινητό">Mobile</span><input type="tel" autocomplete="tel"></label>
+    <label><span data-el="Μήνυμα">Message</span><textarea id="msg" rows="3"></textarea></label>
+    <button class="btn" type="submit" data-el="Αποστολή">Send</button>
+    <p class="sent" id="sent" role="status"></p>
+  </form>
+</section>
+</main>
+
+<div class="foot">
+  <div class="fg">
+    <div class="fcall"><small data-el="Καλέστε μας οποιαδήποτε ώρα">Call us, any time</small><a class="tel" href="tel:+35799489888">99 489888</a><small data-el="Όλο το 24ωρο, 7 μέρες την εβδομάδα">24 hours, 7 days a week</small>
+      <ul><li data-el="Πάφος, Κύπρος">Paphos, Cyprus</li><li data-el="Παγκύπρια εξυπηρέτηση">Island-wide service</li><li><a href="https://wa.me/35799489888" target="_blank" rel="noopener" data-el="Γράψτε μας στο WhatsApp">Message us on WhatsApp</a></li></ul></div>
+    <div><h4 data-el="Εταιρεία">Company</h4><ul><li><a href="#top" data-el="Αρχική">Home</a></li><li><a href="about.html" data-el="Η εταιρεία">About</a></li><li><a href="#how" data-el="Πώς δουλεύουμε">How it works</a></li><li><a href="contact.html" data-el="Επικοινωνία">Contact</a></li></ul></div>
+    <div><h4 data-el="Εξερευνήστε">Explore</h4><ul><li><a href="services.html" data-el="Υπηρεσίες">Services</a></li><li><a href="#spot" data-el="Αναγνωρίστε τα">Spot them</a></li><li><a href="#clients" data-el="Πελάτες">Clients</a></li><li><a href="#contact" data-el="Δωρεάν προσφορά">Free quote</a></li></ul></div>
+    <div><h4 data-el="Υπηρεσίες">Services</h4><ul id="flist"></ul></div>
+  </div>
+  <div class="cb">
+    <p><span data-el="Να σας καλέσουμε εμείς;">Rather we call you?</span><small data-el="Αφήστε μας το κινητό σας.">Leave your mobile number.</small></p>
+    <form id="cbform"><input class="cbi" type="tel" required autocomplete="tel" aria-label="Mobile" placeholder="99 000000"><button class="btn light" type="submit" data-el="Καλέστε με">Call me</button><p class="sent" role="status"></p></form>
+  </div>
+  <div class="legal"><span class="cr">© 2026 Panic Pest Control · <span data-el="Ανάπτυξη από">Developed by</span> <a class="ab" href="https://air-balloon.eu" target="_blank" rel="noopener" aria-label="Air Balloon"><img alt="Air Balloon" width="118" height="20" src="data:image/webp;base64,UklGRkYEAABXRUJQVlA4WAoAAAAQAAAAxAAAIAAAQUxQSIEDAAABoFVrcxbpKglxMCUBCSUBBycOBgeNA3CQcdDjIBKQUBIi4bkgP0Cf+a4jYgLkxikX8iz/+Fo422Wq+rig2lLVvyJRzZc5/rgVrOHwGDWz8Em55n+abYXz8dKPedfyHxY2On35FKvFv0sdyGu0+OPA9iGyOJRF/qzg4Cb1Fdg+RMSmIH/XBq7SngrYp9z7v6eASu8C+R8swSr9GewmXZIXKEeKPSFVwymk8yYSlrdjfWGKs4ULwhSjTQ+a5mhTn4MOLLBXgmqo6BxtasVMr8eWUv06KWeX7wL0WaaaY5++nKonfYSlwtmTtgIcMqhwVAxWEd0KZ3+piITM6HbHi2qHZjpdW2Gjt8z3hY3eV8Pgd0TAe77pdBWRMbbr2i11KHs0WzLgUy04kPdoNv84MN2lDuRltnl3IHXsQw4dLyhpiXHJgKuIjWGPybBKXR1cK/Imm9T1DfkuBzepxwKplYZKj8MepGoOWUQy5HVWtcVr6SYvDcCkHQ7INV2kMzjYPRu4SlsLzKcJfofgaMEqbS1gInaY1NUr5Y5sQeqnRXpDAasMLrDfooBK7wx+ClBGDHJHlt4VdhEJ0rYKX9ft0ung0r9CukLh95YESfozmIhIBhtIEDusS+GQwVKxy1wG4kAolCsE8i0H6ECEdFog96mDtlz6C6US5hjXcy1etoxMA5Lh63EBDhkM4KdQYOlKkKSVBxxE5JUZvc5GZHQHa9iypeZNBr8jUuAkM7B0bODakS7Qg/HrvgZ8aIVYsUz/XWnIG7ICaarYAUxyi/Mx5Qo7zUB572v9g2QF8JyPAhSTWyLVvMRzeRRh5F1Th0U6b1LIQ1AaYk77rXLPUVml7s+ykQOCiERY5TFSKCMT5JaI7dnd36tK7zX10CjP2gcUDhGRN+iDMthAgqXn2ju+apFnFe1LEE8ZpNfumiH3qYN+gle2ivnDyF3f4Hr6ga+efJc4vLoSJPmEvcKxxCXTfEopvLX1HxDlvMDW8eI2A16tsIHrR0y1waf4Ah7DyTKwSzUUeNX0jftdsgKHnYI5MMlHyNpV0rNkBTjyUQB2aUbA3+u6ZSjTfbIClJyPAhSTD5HFWz6tD5PoNN2k05xmVnmAaKadVD5GNOYCnpcgczrbKaRqOIVUDV172kRE5p/sfuwmg/Enux+7icieXo05pamxp9Qjoms+3N9LkEdqSnFgTwkAVlA4IJ4AAADwCgCdASrFACEAPmUmj0WkIiEapABABkS0gYwB+gH8A8gD6AP4ADyAP4B+AH6AU/6VAyMeali/7lQRjMVHM0+Ys0osrXo0f7PURLCVaTSNlzHZTRTRnGllIHyJ65sX0AAA/TH5Xquo7DQF4eqPs3dtJA5d8yyalnq/Zugu8sji/ysQA88rRf+Zf8qYRLUf+AP84REfuPfnCPf+9BoAAA=="></a></span>
+    <div class="social">
+      <a href="https://www.facebook.com/profile.php?id=100057123563670" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V7c0-.8.2-1.2 1.4-1.2H17V3h-2.6C11.6 3 10.5 4.4 10.5 6.8v1.700H8.5V11.5h2V21H14v-9.5h2.6l.4-3z"/></svg></a>
+      <a href="https://www.tiktok.com/@panicpestcontrol4" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 3v11.500a4 4 0 1 1-4-4M14 3c.5 3 2.5 4.800 5.500 5"/></svg></a>
+      <a href="https://wa.me/35799489888" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.800 13.500L3 21l4.600-1.200A9 9 0 1 0 12 3Z"/></svg></a>
+    </div>
+  </div>
+  <div class="mark" id="mark" aria-hidden="true"><div class="giant">panic pest control</div></div>
+</div>
+
+<a class="wa" href="https://wa.me/35799489888" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/><path d="M8 12h.01M12 12h.01M16 12h.01" stroke-linecap="round" stroke-width="3"/></svg></a>
+
+
+
+<script src="gsap.js"></script>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+var lang='en',ctx,sel=0,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var CATS=[
+ {id:'crawl',c:'#7a1a1f',en:['Crawling insects','Cockroaches, ants, silverfish, spiders',['Droppings or egg cases in kitchens','Ant trails along walls','Sightings at night near water']],el:['Έντομα που σέρνονται','Κατσαρίδες, μυρμήγκια, ψαράκια, αράχνες',['Περιττώματα ή αυγοθήκες στην κουζίνα','Μυρμήγκια που περπατούν στη σειρά στους τοίχους','Τα βλέπετε τη νύχτα κοντά σε νερό']]},
+ {id:'fly',c:'#c4791a',en:['Flying insects','Flies, mosquitoes, wasps',['Nests under roofs or shutters','Standing water in the garden','Flies gathering around bins']],el:['Ιπτάμενα έντομα','Μύγες, κουνούπια, σφήκες',['Φωλιές σε στέγες ή παντζούρια','Στάσιμα νερά στον κήπο','Μύγες γύρω από τους κάδους']]},
+ {id:'bed',c:'#4b2142',en:['Bed bugs & fleas','Bed bugs, fleas',['Bites that appear overnight','Small dark spots on mattress seams','Pets scratching more than usual']],el:['Κοριοί και ψύλλοι','Κοριοί, ψύλλοι',['Τσιμπήματα που βγαίνουν μέσα στη νύχτα','Μικρές σκούρες κηλίδες στις ραφές του στρώματος','Κατοικίδια που ξύνονται πιο πολύ από το κανονικό']]},
+ {id:'rat',c:'#2f3a45',en:['Rodents','Rats, mice, other rodents',['Gnaw marks on packaging or cables','Droppings in cupboards','Scratching sounds in walls or roof']],el:['Τρωκτικά','Αρουραίοι, ποντίκια, άλλα τρωκτικά',['Δαγκωματιές σε συσκευασίες ή καλώδια','Περιττώματα σε ντουλάπια','Γρατζουνιές και θόρυβοι σε τοίχους ή ταβάνι']]},
+ {id:'wood',c:'#6b4423',en:['Termites & woodworm','Termites, woodworm',['Tiny holes in timber','Fine wood dust under furniture','Wood that sounds hollow']],el:['Τερμίτες και σαράκι','Τερμίτες, σαράκι',['Μικρές τρύπες στο ξύλο','Λεπτή σκόνη κάτω από έπιπλα','Ξύλο που ακούγεται κούφιο']]},
+ {id:'bird',c:'#1f4a45',en:['Birds & snakes','Birds, snakes',['Nesting material on roofs or ledges','Heavy droppings on terraces','Shed skins or sightings in the garden']],el:['Πουλιά και φίδια','Πουλιά, φίδια',['Υλικά φωλιάς σε στέγες ή περβάζια','Πολλά περιττώματα σε βεράντες','Πουκάμισο φιδιού ή φίδια που φαίνονται στον κήπο']]}
+];
+var AREAS={en:[['Kato Paphos','Chloraka','Peyia','Polis','Kissonerga','Tala','Mesa Chorio','Aphrodite Hills'],['Minthis Hills','Secret Valley','Pissouri','Limassol','Nicosia','Larnaca','Famagusta']],el:[['Κάτω Πάφος','Χλώρακα','Πέγεια','Πόλις','Κισσόνεργα','Τάλα','Μέσα Χωριό','Aphrodite Hills'],['Minthis Hills','Secret Valley','Πισσούρι','Λεμεσός','Λευκωσία','Λάρνακα','Αμμόχωστος']]};
+
+var U=function(id,w){return 'https://images.unsplash.com/photo-'+id+'?w='+(w||900)+'&q=75&auto=format&fit=crop'};
+/* one photo per service, in CATS order */
+var PI=function(i,w){return i===0?'crawl.webp':i===3?'rat.webp':U(SPIC[i],w)};
+var SPIC=['1694473485074-b3a09b5c3b5c','1717584997221-c1e1a31efdf9','1729294428628-6d97177fd053','1624116518496-993146f67f4a','1562123404-528b41e573a0','1618753032450-91298b72a9e0'];
+/* wave: photo, service index, name */
+var WAVE=[['1611773236409-f3ee161007a1',0,'Cockroaches','Κατσαρίδες'],['1647865940733-4d6ba75e862c',0,'Ants','Μυρμήγκια'],['1717584997221-c1e1a31efdf9',1,'Mosquitoes','Κουνούπια'],['1729294428628-6d97177fd053',2,'Bed bugs','Κοριοί'],['1718345641213-80cfe1424084',3,'Rodents','Τρωκτικά'],['1562123404-528b41e573a0',4,'Woodworm','Σαράκι'],['1618753032450-91298b72a9e0',5,'Birds & snakes','Πουλιά & φίδια']];
+function T(en,el){return lang==='el'?el:en}
+
+/* services */
+var list=$('#list'),stage=$('#stage'),z=1;
+function lists(){
+ list.innerHTML=CATS.map(function(c,i){var d=c[lang],on=i===sel;
+  return '<div class="row'+(on?' on':'')+'" data-i="'+i+'"><button type="button" aria-expanded="'+on+'"><h3>'+d[0]+'</h3><span class="plus"></span></button><div class="more"><div><div class="in"><img class="ph" loading="lazy" alt="" src="'+PI(i,700)+'"><p class="who">'+d[1]+'</p><small>'+T('Signs to look for','Τι να προσέξετε')+'</small><ul>'+d[2].map(function(s){return '<li>'+s+'</li>'}).join('')+'</ul><a class="btn" href="#contact">'+T('Book a visit','Κλείστε ραντεβού')+'</a></div></div></div></div>'}).join('');
+ $('#flist').innerHTML=CATS.map(function(c,i){return '<li><a href="services.html#'+c.id+'" data-go="'+i+'">'+c[lang][0]+'</a></li>'}).join('');
+ ['.m1','.m2'].forEach(function(s,i){var h=AREAS[lang][i].map(function(a){return '<span>'+a+'</span>'}).join('');$(s).innerHTML=h+h+h});
+ $('#wrow').querySelectorAll('.wp').forEach(function(p,k){var w=WAVE[k],n=T(w[2],w[3]);p.querySelector('h3').textContent=n;p.querySelector('.wp-hit').setAttribute('aria-label',n);p.querySelector('.wp-go').textContent=T('Book','Ραντεβού')});
+}
+function picture(i,now){
+ var im=new Image();im.alt='';im.src=PI(i,1100);im.style.zIndex=++z;stage.appendChild(im);
+ while(stage.children.length>2)stage.removeChild(stage.firstChild);
+ if(window.gsap&&!still&&!now){gsap.fromTo(im,{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0% 0 0 0)',duration:.8,ease:'power4.inOut'});gsap.fromTo(im,{scale:1.18},{scale:1,duration:1.2,ease:'power3.out'})}
+}
+function pick(i){
+ if(i===sel)return;sel=i;
+ $$('.row').forEach(function(r){var on=+r.dataset.i===i;r.classList.toggle('on',on);r.firstChild.setAttribute('aria-expanded',on)});
+ picture(i);
+ if(window.ScrollTrigger)setTimeout(function(){ScrollTrigger.refresh()},550);
+}
+list.addEventListener('click',function(e){var b=e.target.closest('.row>button');if(b)pick(+b.parentNode.dataset.i)});
+$('#flist').addEventListener('click',function(e){var a=e.target.closest('[data-go]');if(a)pick(+a.dataset.go)});
+
+/* wave */
+var row=$('#wrow');
+row.innerHTML=WAVE.map(function(w){return '<div class="wp"><button type="button" class="wp-hit" aria-pressed="false"><img loading="lazy" alt="" src="'+U(w[0],900)+'"></button><div class="wp-cap"><h3></h3><a class="btn light wp-go" href="#services"></a></div></div>'}).join('');
+var P=[].slice.call(row.children),won=-1,held=false;
+function wave(i,fast){
+ if(i===won)return;won=i;
+ var small=innerWidth<=700;
+ P.forEach(function(el,k){
+  var d=k-i,a=Math.abs(d),act=d===0;
+  el.classList.toggle('on',act);el.firstChild.setAttribute('aria-pressed',act);
+  var grow=act?(small?5.5:3.4):1;
+  if(window.gsap)gsap.to(el,{flexGrow:grow,duration:still||fast?0:.7,ease:'power3.out',overwrite:'auto'});
+  else el.style.flexGrow=grow;
+ });
+}
+P.forEach(function(el,k){
+ el.firstChild.addEventListener('focus',function(){held=true;wave(k)});
+ el.firstChild.addEventListener('click',function(){held=true;wave(k)});
+ el.querySelector('.wp-go').addEventListener('click',function(){pick(WAVE[k][1])});
+});
+/* hover picks the panel from fixed equal slots, so growing panels never move what's under the cursor */
+row.addEventListener('pointermove',function(e){
+ if(e.pointerType!=='mouse'||innerWidth<=1000)return;
+ var l=P[0].getBoundingClientRect().left,r=P[P.length-1].getBoundingClientRect().right,t=(e.clientX-l)/(r-l);
+ if(t<0||t>1)return;held=true;wave(Math.min(P.length-1,Math.floor(t*P.length)))});
+row.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')held=false});
+
+/* video hero: image sequence on two canvases */
+var hero=$('#hero'),V={"hx": [0.5449, 0.5465, 0.5479, 0.5492, 0.5501, 0.5503, 0.5493, 0.5471, 0.5435, 0.5385, 0.5317, 0.5226, 0.5124, 0.5016, 0.4897, 0.4777, 0.4651, 0.4526, 0.4403, 0.4281, 0.4175, 0.4066, 0.3961, 0.3869, 0.3778, 0.3697, 0.3618, 0.3542, 0.3476, 0.3414, 0.3367, 0.3325, 0.3289, 0.3264, 0.3245, 0.3236, 0.3233, 0.3235, 0.324, 0.3245, 0.3251, 0.3255, 0.3257, 0.3257, 0.3255, 0.325, 0.3244, 0.3237, 0.3229, 0.3221, 0.3226, 0.3218, 0.3228, 0.3223, 0.3217, 0.3211, 0.3204, 0.3195, 0.3186, 0.3183, 0.3173, 0.3145, 0.3146, 0.3132, 0.3126, 0.3113, 0.3104, 0.3094, 0.3068, 0.306, 0.3055, 0.3036, 0.3032, 0.3022, 0.3021, 0.3019, 0.302, 0.3021, 0.3023, 0.3026, 0.3031, 0.3037, 0.3044, 0.3051, 0.306, 0.3068, 0.3076, 0.3085, 0.3094, 0.3106, 0.3121, 0.3143, 0.3169, 0.32, 0.3239, 0.3285, 0.3329, 0.3372, 0.341, 0.3446], "x0": 0.1, "cw": 0.675, "fg": [18700, 19390, 19810, 19740, 19238, 21034, 19656, 19230, 20628, 20888, 22154, 23204, 22794, 22450, 22080, 24426, 22910, 22684, 24092, 24072, 23622, 23964, 24146, 23148, 23298, 23112, 23264, 23272, 22724, 21644, 23038, 23406, 24332, 24184, 23712, 23456, 22136, 22590, 24190, 23446, 21756, 21664, 22962, 22710, 22662, 23072, 24176, 23948, 23716, 23808, 22728, 22958, 24388, 26258, 28152, 25844, 26608, 23810, 24970, 25988, 25662, 25770, 27066, 27670, 25886, 26578, 26354, 26786, 25182, 24898, 23580, 23848, 23538, 23684, 24648, 24530, 24454, 24968, 24690, 24378, 24128, 22040, 22500, 23428, 27064, 25946, 23850, 22126, 19552, 19842, 19908, 19684, 19600, 19546, 19932, 19920, 19666, 19320, 19566, 20076], "bg": [6028, 6124, 6212, 6120, 6228, 6182, 6172, 6174, 6122, 6142, 6218, 6200, 6310, 6254, 6094, 6184, 6318, 6358, 6460, 6568, 6632, 6688, 6774, 6628, 6664, 6666, 6634, 6770, 6642, 6690, 6662, 6620, 6712, 6718, 6714, 6696, 6698, 6702, 6756, 6706, 6860, 6874, 6826, 6746, 6858, 6726, 6648, 6658, 6590, 6578, 6520, 6570, 6370, 6342, 6268, 6248, 6172, 6252, 6362, 6308, 6446, 6418, 6394, 6284, 6358, 6378, 6332, 6328, 6388, 6284, 6388, 6392, 6432, 6426, 6502, 6510, 6472, 6492, 6534, 6562, 6522, 6298, 6316, 6456, 6450, 6424, 6550, 6400, 6380, 6380, 6420, 6372, 6408, 6326, 6346, 6240, 6174, 6210, 6286, 6238]},frame=0;
+var cb=$('#vbg'),cm=$('#man'),gb=cb.getContext('2d'),gm=cm.getContext('2d');
+function load(sizes,url,first){var imgs=sizes.map(function(){var i=new Image();i.onload=queue;return i});
+ if(first)imgs[0].src=first;
+ fetch(url).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(a){var o=0;sizes.forEach(function(n,k){if(!(first&&k===0))imgs[k].src=URL.createObjectURL(new Blob([a.slice(o,o+n)],{type:'image/webp'}));o+=n})}).catch(function(){});
+ return imgs}
+var BG=load(V.bg,'bg.bin'),FG=load(V.fg,'fg.bin','f001.webp');
+var queued=0;function queue(){if(!queued){queued=1;requestAnimationFrame(function(){queued=0;draw()})}}
+function ready(l,n){for(var d=0;d<l.length;d++){var a=l[n-d],b=l[n+d];if(a&&a.complete&&a.naturalWidth)return a;if(b&&b.complete&&b.naturalWidth)return b}}
+function size(){var r=Math.min(devicePixelRatio||1,1.5),W=hero.clientWidth,H=hero.clientHeight;[cb,cm].forEach(function(c){c.width=W*r;c.height=H*r;c.getContext('2d').setTransform(r,0,0,r,0,0)});$('.word').style.marginTop=W<=1000?geo(0).shift+'px':'';draw()}
+function fade(x0,y0,x1,y1,rx,ry,rw,rh){var g=gb.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');gb.fillStyle=g;gb.fillRect(rx,ry,rw,rh)}
+function geo(n){
+ var W=hero.clientWidth,H=hero.clientHeight,small=W<=1000;
+ var bottom=small?$('#copy').offsetHeight:0;
+ var top=small?132:Math.max(150,H*.2),h=H-top-bottom+(small?20:0),y=top;
+ if(small){var s=Math.min(h*.84,W*1.72*9/16);y=top+(h-s)*.5;h=s}
+ var w=h*16/9,x=W*(small?.34:.64)-V.hx[n]*w;
+ if(!small&&x+w<W)x=W-w;
+ return {W:W,H:H,small:small,x:x,y:y,w:w,h:h,shift:y-top}
+}
+/* where the tip of the spray wand is in each part of the video (fractions of the frame) */
+var TIP=[[44,.604,.51],[48,.604,.38],[52,.579,.28],[56,.57,.095],[60,.588,.148],[64,.573,.185],[68,.558,.19],[72,.554,.35],[76,.588,.41]];
+function tip(g,f){
+ var i=1;while(i<TIP.length-1&&f>TIP[i][0])i++;
+ var a=TIP[i-1],b=TIP[i],u=Math.max(0,Math.min(1,(f-a[0])/(b[0]-a[0])));
+ return [g.x+(a[1]+(b[1]-a[1])*u)*g.w,g.y+(a[2]+(b[2]-a[2])*u)*g.h]
+}
+function flySpots(g){
+ var t=tip(g,56),hit=[Math.min(g.W-30,t[0]+46),t[1]-4];
+ return {from:[Math.min(g.W-30,t[0]+30),Math.max(96,t[1]-46)],hit:hit,
+  down:[Math.min(g.W-40,Math.max(hit[0],g.W*.86)),Math.min($('#copy').offsetTop-34,g.y+g.h*.7)]}
+}
+/* phones: a visible jet from the wand to the fly while he sprays */
+function spray(g){
+ var f=frame,k=Math.min((f-47)/6,(76-f)/6,1);if(still||k<=0)return;
+ var a=tip(g,f),s=flySpots(g),b=s.hit;
+ if(f>56){var u=Math.min(1,(f-56)/22);b=[b[0]+(s.down[0]-b[0])*u*.7,b[1]+(s.down[1]-b[1])*u*u*.7]}
+ var dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)||1,nx=-dy/len,ny=dx/len;
+ gm.fillStyle='#fff';
+ for(var i=0;i<150;i++){
+  var d=((i*.618034+f*.06)%1),side=((i*.754877)%1-.5)*(4+d*34),r=.6+((i*.569840)%1)*1.5+d*.9;
+  gm.globalAlpha=k*(1-d*.65)*.8;
+  gm.beginPath();gm.arc(a[0]+dx*d*1.15+nx*side,a[1]+dy*d*1.15+ny*side,r,0,6.2832);gm.fill();
+ }
+ gm.globalAlpha=1;
+}
+function draw(){
+ var n=Math.round(frame),g=geo(n),W=g.W,H=g.H,small=g.small,x=g.x,y=g.y,w=g.w,h=g.h;
+ gb.clearRect(0,0,W,H);gm.clearRect(0,0,W,H);
+ var b=ready(BG,n),f=ready(FG,n);
+ if(b){gb.drawImage(b,x,y,w,h);gb.globalCompositeOperation='destination-out';
+  var e=w*.2;fade(x,0,x+e,0,x-1,y,e+1,h);fade(x+w,0,x+w-e,0,x+w-e,y,e+1,h);fade(0,y,0,y+h*.2,x,y-1,w,h*.2+1);
+  if(small)fade(0,y+h,0,y+h*.7,x,y+h*.7,w,h*.3+1);
+  gb.globalCompositeOperation='source-over'}
+ if(f)gm.drawImage(f,x+V.x0*w,y,V.cw*w,h);
+ if(small){var m=gm.createLinearGradient(0,y+h*.7,0,y+h);m.addColorStop(0,'rgba(0,0,0,0)');m.addColorStop(1,'rgba(0,0,0,1)');gm.globalCompositeOperation='destination-out';gm.fillStyle=m;gm.fillRect(0,y+h*.7,W,h*.3+1);gm.globalCompositeOperation='source-over';spray(g)}
+}
+function fitWord(){var w=$('.word');w.style.right='auto';w.style.fontSize='100px';var width=w.getBoundingClientRect().width;w.style.fontSize=(hero.clientWidth*.92*100/width)+'px';w.style.right='0'}
+
+/* footer wordmark */
+var mark=$('#mark'),giant=mark.firstElementChild,touched=0;
+function fitMark(){giant.style.fontSize='100px';giant.style.display='inline-block';var w=giant.getBoundingClientRect().width;giant.style.display='';giant.style.fontSize=(mark.clientWidth*99/w)+'px'}
+mark.addEventListener('pointermove',function(e){touched=Date.now();var r=mark.getBoundingClientRect();mark.style.setProperty('--mx',(e.clientX-r.left)+'px');mark.style.setProperty('--my',(e.clientY-r.top)+'px')});
+
+/* hero fly: buzzes beside the technician, gets sprayed, drops dead on the red, fades as the hero leaves.
+   Everything follows the video progress, so scrolling back up revives it. */
+var fly=$('#fly');
+function lerp(a,b,u){return a+(b-a)*u}
+function clamp(v){return Math.max(0,Math.min(1,v))}
+function drawFly(t){
+ var r=hero.getBoundingClientRect(),W=hero.clientWidth,H=hero.clientHeight,small=W<=1000;
+ var fade=1-clamp(-r.top/(H*.6));fly.style.opacity=fade;if(!fade)return;
+ var p=still?0:clamp(frame/(V.fg.length-1));
+ /* spots chosen to sit on the red, clear of the technician at the last frame */
+ var side=W<=1200?.915:.86;
+ var spot=small?flySpots(geo(Math.round(frame))):null;
+ var from=small?spot.from:[W*.9,H*.2],hit=small?spot.hit:[W*(side+.01),H*.42];
+ var down=small?spot.down:[W-(W<=1200?130:187),H-72];
+ var HIT=.56,LAND=.84,x,y,rot;
+ if(p<HIT){
+  var u=p/HIT,k=still?0:(small?.3:1);
+  x=lerp(from[0],hit[0],u)+k*(Math.sin(t/310+p*40)*26+Math.sin(t/97)*5);
+  y=lerp(from[1],hit[1],u)+k*(Math.cos(t/260+p*30)*22+Math.sin(t/71)*4);
+  rot=k*Math.sin(t/190)*12;
+ }else{
+  var f=clamp((p-HIT)/(LAND-HIT));
+  x=lerp(hit[0],down[0],f)+Math.sin(f*Math.PI*5)*(1-f)*(small?8:34);
+  y=lerp(hit[1],down[1],f*f)-Math.sin(clamp((f-.86)/.14)*Math.PI)*14;
+  rot=f*540;
+ }
+ var m=clamp((p-HIT+.08)/.28);
+ fly.style.setProperty('--mist',still?0:Math.sin(m*Math.PI).toFixed(3));fly.style.setProperty('--ms',(.4+m*.8).toFixed(3));
+ fly.classList.toggle('dead',p>=LAND);
+ fly.style.transform='translate('+(x-fly.offsetWidth/2)+'px,'+(y-fly.offsetHeight/2)+'px) rotate('+rot+'deg)';
+}
+function tick(t){
+ drawFly(t);
+ if(!still&&Date.now()-touched>2000){mark.style.setProperty('--mx',(50+38*Math.sin(t/1900))+'%');mark.style.setProperty('--my','55%')}
+ requestAnimationFrame(tick)}
+
+function split(el){var words=el.textContent.trim().split(/\s+/);el.textContent='';return words.map(function(w,i){var s=document.createElement('span');s.className='w';s.textContent=w;el.appendChild(s);if(i<words.length-1)el.appendChild(document.createTextNode(' '));return s})}
+
+function motion(){
+ if(!window.gsap||still)return;
+ gsap.registerPlugin(ScrollTrigger);
+ ctx=gsap.context(function(){
+  var tl=gsap.timeline({defaults:{ease:'power4.out'}});
+  tl.from('.word',{yPercent:40,opacity:0,duration:1.2}).from('#man',{y:60,opacity:0,duration:1.2},.15).from('#copy>*',{y:28,opacity:0,duration:.9,stagger:.09},.35).from('.facts>*',{y:16,opacity:0,stagger:.08},.7);
+  var film={f:0};
+  var sc=gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'+=200%',scrub:.5,pin:true,anticipatePin:1,invalidateOnRefresh:true},defaults:{ease:'none',duration:1}});
+  sc.to(film,{f:V.fg.length-1,onUpdate:function(){frame=film.f;draw()}},0).to('.word',{yPercent:42},0);
+  var s=$('.scrub');gsap.from(split(s),{opacity:.14,stagger:.08,ease:'none',scrollTrigger:{trigger:s,start:'top 82%',end:'bottom 52%',scrub:true}});
+  $$('.head:not(.intro .head),.sgrid,.contact>div,.contact>form').forEach(function(e){gsap.from(e,{y:40,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:e,start:'top 86%',once:true}})});
+  [['.stat','.stats'],['.step','.steps'],['.q','.qg']].forEach(function(a){gsap.from(a[0],{y:40,opacity:0,duration:.9,stagger:.1,ease:'power3.out',scrollTrigger:{trigger:a[1],start:'top 86%',once:true}})});
+  gsap.fromTo('.cbg',{yPercent:-6},{yPercent:6,ease:'none',scrollTrigger:{trigger:'#contact',start:'top bottom',end:'bottom top',scrub:true}});
+  gsap.fromTo('.m1',{xPercent:0},{xPercent:-22,ease:'none',scrollTrigger:{trigger:'.areas',start:'top bottom',end:'bottom top',scrub:.6}});
+  gsap.fromTo('.m2',{xPercent:-30},{xPercent:-8,ease:'none',scrollTrigger:{trigger:'.areas',start:'top bottom',end:'bottom top',scrub:.6}});
+  gsap.from(P,{y:70,opacity:0,duration:1,stagger:.06,ease:'power3.out',scrollTrigger:{trigger:row,start:'top 88%',once:true}});
+  ScrollTrigger.create({trigger:row,start:'top 75%',end:'bottom 25%',
+   onUpdate:function(st){if(!held)wave(Math.min(P.length-1,Math.floor(st.progress*P.length)))},
+   onLeave:function(){held=false},onLeaveBack:function(){held=false}});
+ });
+}
+
+function setLang(l){
+ if(l===lang)return;
+ if(ctx)ctx.revert();
+ frame=0;
+ lang=l;document.documentElement.lang=l;
+ $$('[data-el]').forEach(function(e){if(e.dataset.en===undefined)e.dataset.en=e.textContent;e.textContent=l==='el'?e.dataset.el:e.dataset.en});
+ $$('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l)});
+ $$('.sent').forEach(function(e){e.textContent=''});
+ lists();fitWord();size();motion();
+}
+$$('[data-lang]').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang)})});
+var drawer=$('#drawer'),burger=$('#burger');
+function menu(on){drawer.classList.toggle('open',on);document.body.classList.toggle('menu',on);burger.setAttribute('aria-expanded',on);document.body.style.overflow=on?'hidden':''}
+burger.addEventListener('click',function(){menu(!drawer.classList.contains('open'))});
+drawer.addEventListener('click',function(e){if(e.target.closest('a'))menu(false)});
+addEventListener('keydown',function(e){if(e.key==='Escape')menu(false)});
+function head(){var h=hero.getBoundingClientRect();$('#hdr').classList.toggle('solid',h.bottom<80)}
+addEventListener('scroll',head,{passive:true});
+$$('#form,#cbform').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();f.querySelector('.sent').textContent=T('Design preview: nothing was sent.','Προεπισκόπηση σχεδίου: δεν στάλθηκε τίποτα.')})});
+
+lists();picture(sel,true);wave(innerWidth<=700?0:3,true);
+function layout(){fitWord();fitMark();size();head()}
+addEventListener('resize',layout);layout();
+if(window.ResizeObserver)new ResizeObserver(queue).observe($('#copy'));
+motion();
+requestAnimationFrame(tick);
+function refresh(){if(window.ScrollTrigger&&!still)ScrollTrigger.refresh()}
+if(document.fonts)document.fonts.ready.then(function(){layout();refresh()});
+addEventListener('load',refresh);
+})();
+</script>
+</body>
+</html>
