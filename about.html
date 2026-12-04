@@ -90,7 +90,7 @@ body.menu header{background:var(--bg);color:var(--ink)}body.menu header .btn{bac
 .wavesec{background:var(--ink);color:#fff;padding:clamp(88px,10vw,148px) 0;overflow:hidden}
 .wavesec .head{padding:0 var(--pad)}.wavesec .label,.wavesec .head p{color:#a5a19a}
 .wavesec .head p{margin-top:16px;max-width:40ch}
-.wrow{display:flex;gap:8px;height:min(70vh,540px);padding:0 var(--pad);perspective:1300px;transform-style:preserve-3d}
+.wrow{display:flex;gap:8px;height:min(70vh,540px);padding:0 var(--pad)}
 .wp{position:relative;flex:1 1 0;min-width:0;border-radius:var(--r);overflow:hidden;background:#2b2926}
 .wp-hit{position:absolute;inset:0;width:100%;height:100%}
 .wp-hit img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.75);transition:filter .6s,transform 1s var(--ease)}
@@ -175,7 +175,7 @@ form input:focus,form textarea:focus{border-color:var(--ink);outline:0}
 @media(max-width:700px){
  header{gap:12px}.mark{padding-bottom:76px}header .btn{display:none}
  .copy .btn{min-height:52px;padding:0 24px}
- .wrow{flex-direction:column;height:660px;perspective:900px}
+ .wrow{flex-direction:column;height:660px}
  .wp-cap{padding:30px 16px 14px}
 }
 @media(max-height:700px) and (min-width:1001px){.copy p{display:none}}
@@ -226,6 +226,8 @@ html{scroll-behavior:smooth}
 .fb p{margin-top:18px;max-width:30em;opacity:.9;font-size:clamp(20px,1.6vw,23px)}
 @media(max-width:1000px){.split,.vals,.band{grid-template-columns:1fr}.phero{padding-top:120px;min-height:0}.split .pic{aspect-ratio:4/3;min-height:0}.split .txt{padding:48px var(--pad)}}
 @media(max-width:700px){.pword{padding-top:28px}}
+
+@media(min-width:1001px){.phero{justify-content:center;padding:110px var(--pad) 70px}.phero .pword{position:absolute;right:16px;bottom:0;margin:0;padding:0;align-self:auto}}
 </style>
 </head>
 <body>
@@ -239,35 +241,35 @@ html{scroll-behavior:smooth}
 </header>
 <nav class="drawer" id="drawer" aria-label="Mobile"><a href="about.html" data-el="Η εταιρεία">About</a><a href="services.html" data-el="Υπηρεσίες">Services</a><a href="index.html#how" data-el="Πώς δουλεύουμε">How it works</a><a href="contact.html" data-el="Επικοινωνία">Contact</a><a href="tel:+35799489888">99 489888</a></nav>
 <main id="top">
-<section class="phero" id="phero"><img class="hbg" src="crawl.webp" alt="" fetchpriority="low">
+<section class="phero" id="phero">
   <span class="label" data-el="Η εταιρεία">About Panic</span>
   <h1 data-el="Από το 1989, χωρίς παράσιτα.">Since 1989, pest free.</h1>
-  <p class="lead" data-el="Μια ομάδα απεντόμωσης στην Πάφο, που εξυπηρετεί όλη την Κύπρο, όποια ώρα χρειαστείτε.">A pest control team in Paphos serving the whole island, any time you need us.</p>
+  <p class="lead" data-el="Μια ομάδα απεντόμωσης με έδρα την Πάφο, που εξυπηρετεί όλη την Κύπρο όποτε μας χρειαστείτε.">A pest control team in Paphos serving the whole island, any time you need us.</p>
   <div class="cta"><a class="btn" href="tel:+35799489888">99 489888</a><a class="btn ghost" href="#contact" data-el="Δωρεάν προσφορά">Free quote</a></div>
   <div class="pword" id="pword" aria-hidden="true">About</div>
 </section>
 <section class="sec intro">
-  <div class="head"><p class="abig" data-el="Από το 1989 κρατάμε τα παράσιτα έξω από σπίτια, εστιατόρια και καταστήματα, με ασφαλείς μεθόδους και εγγυημένη εργασία.">Since 1989 we have kept pests out of homes, restaurants and shops, with safe, eco-friendly methods and work we guarantee.</p></div>
+  <div class="head"><p class="abig" data-el="Από το 1989 κρατάμε τα παράσιτα μακριά από σπίτια, εστιατόρια και καταστήματα, με ασφαλείς μεθόδους και δουλειά που εγγυόμαστε.">Since 1989 we have kept pests out of homes, restaurants and shops, with safe, eco-friendly methods and work we guarantee.</p></div>
   <div class="stats astats">
     <div class="stat"><strong>1989</strong><span data-el="Έτος ίδρυσης">Year established</span></div>
-    <div class="stat"><strong>24/7</strong><span data-el="Κρατήσεις κάθε μέρα">Bookings, any day</span></div>
-    <div class="stat"><strong data-el="1 ώρα">1 hour</strong><span data-el="Στόχος άφιξης στην Πάφο">Our target to reach you in Paphos</span></div>
-    <div class="stat"><strong>2</strong><span data-el="Γλώσσες: Ελληνικά και Αγγλικά">Languages: Greek and English</span></div>
+    <div class="stat"><strong>24/7</strong><span data-el="Ραντεβού κάθε μέρα">Bookings, any day</span></div>
+    <div class="stat"><strong data-el="1 ώρα">1 hour</strong><span data-el="Στόχος μας για άφιξη στην Πάφο">Our target to reach you in Paphos</span></div>
+    <div class="stat"><strong>2</strong><span data-el="Μιλάμε Ελληνικά και Αγγλικά">Languages: Greek and English</span></div>
   </div>
 </section>
 <section class="split" id="how">
   <div class="pic"><img loading="lazy" alt="" src="work.webp"></div>
   <div class="txt"><h2 data-el="Ένας τεχνικός, ένα πλάνο, μια λύση.">One technician, one plan, one fix.</h2>
-  <p data-el="Κάθε επίσκεψη ξεκινά με έλεγχο: βρίσκουμε τι είναι και από πού μπαίνει. Μετά εφαρμόζουμε την κατάλληλη θεραπεία και σας εξηγούμε πώς να το αποτρέψετε.">Every visit starts with an inspection: we find what it is and where it gets in. Then we apply the right treatment and explain how to stop it coming back.</p>
+  <p data-el="Κάθε επίσκεψη ξεκινά με έλεγχο: βρίσκουμε τι είναι και από πού μπαίνει. Μετά εφαρμόζουμε την κατάλληλη θεραπεία και σας εξηγούμε πώς να μην ξαναγυρίσει.">Every visit starts with an inspection: we find what it is and where it gets in. Then we apply the right treatment and explain how to stop it coming back.</p>
   <a class="btn" style="margin-top:28px" href="services.html" data-el="Δείτε τις υπηρεσίες">See all services</a></div>
 </section>
 <section class="sec" style="padding-top:0">
   <div class="head"><h2 data-el="Απλά και καθαρά.">Simple and clear.</h2></div>
   <div class="vals">
-    <div class="val"><h3 data-el="Με άδεια">Licensed</h3><p data-el="Με άδεια από τις υγειονομικές αρχές της Κύπρου.">Licensed by the Cyprus health authority.</p></div>
+    <div class="val"><h3 data-el="Αδειοδοτημένοι">Licensed</h3><p data-el="Έχουμε άδεια από τις υγειονομικές υπηρεσίες της Κύπρου.">Licensed by the Cyprus health authority.</p></div>
     <div class="val"><h3 data-el="Εγγυημένη εργασία">Work we guarantee</h3><p data-el="Αν το πρόβλημα επιστρέψει, επιστρέφουμε κι εμείς.">If the problem comes back, so do we.</p></div>
     <div class="val"><h3 data-el="Ασφαλείς μέθοδοι">Safe methods</h3><p data-el="Φιλικές προς το περιβάλλον μέθοδοι για σπίτια, εστιατόρια και καταστήματα.">Eco-friendly methods for homes, restaurants and shops.</p></div>
-    <div class="val"><h3 data-el="Δωρεάν προσφορά">Free quote</h3><p data-el="Χωρίς καμία δέσμευση, σε ανταγωνιστικές τιμές.">No obligation, and competitive prices.</p></div>
+    <div class="val"><h3 data-el="Δωρεάν προσφορά">Free quote</h3><p data-el="Χωρίς καμία δέσμευση και σε καλές τιμές.">No obligation, and competitive prices.</p></div>
   </div>
 </section>
 <section class="fb" aria-label="Photo">
@@ -281,17 +283,17 @@ html{scroll-behavior:smooth}
   <a class="btn gall" href="https://share.google/HngqXgGm9oHwxzK4D" target="_blank" rel="noopener" data-el="Δείτε όλες τις κριτικές στο Google">See all reviews on Google</a>
   </div>
   <div class="qg">
-<blockquote class="q"><div class="stars" role="img" aria-label="5 / 5">★★★★★</div><p>I called for a quote and received the same day servive. Excellent price and friendly staff. Was instructed for Do's and Dont's in a very professional manner. Thank you for the excellent job!</p><footer><b>Marina Gospodinova</b><span data-el="3 χρόνια πριν">3 years ago</span></footer></blockquote>
-<blockquote class="q"><div class="stars" role="img" aria-label="5 / 5">★★★★★</div><p>Very professional employees with knowledge about their job, very kind and communicative, price is also very good, they came so fast! 10/10</p><footer><b>Jagoda Osińska</b><span data-el="πριν από 1 χρόνο">a year ago</span></footer></blockquote>
-<blockquote class="q"><div class="stars" role="img" aria-label="5 / 5">★★★★★</div><p>I recently had the pleasure of experiencing top-notch service that combined exceptional professionalism with affordable pricing. Johnny's work was executed with precision and attention to detail, exceeding my expectations. Highly recommend!</p><footer><b>Jawad F.</b><span data-el="3 χρόνια πριν">3 years ago</span></footer></blockquote>
-<blockquote class="q"><div class="stars" role="img" aria-label="5 / 5">★★★★★</div><p>Best services ever. Thank you guys for the immediate respond</p><footer><b>Costas Live</b><span data-el="πριν από 8 μήνες">8 months ago</span></footer></blockquote>
-<blockquote class="q"><div class="stars" role="img" aria-label="5 / 5">★★★★★</div><p>THE BEST!! THANK YOU!!</p><footer><b>Lelos JDM</b><span data-el="3 χρόνια πριν">3 years ago</span></footer></blockquote>
-<blockquote class="q"><div class="stars" role="img" aria-label="5 / 5">★★★★★</div><p>Thank you very much!! Very good service!!</p><footer><b>ΓΙΩΡΓΟΣ ΧΡΙΛΑΟΥ</b><span data-el="3 χρόνια πριν">3 years ago</span></footer></blockquote>
+<blockquote class="q"><div class="stars" role="img" aria-label="5 / 5">★★★★★</div><p>I called for a quote and received the same day servive. Excellent price and friendly staff. Was instructed for Do's and Dont's in a very professional manner. Thank you for the excellent job!</p><footer><b>Marina Gospodinova</b><span data-el="πριν 3 χρόνια">3 years ago</span></footer></blockquote>
+<blockquote class="q"><div class="stars" role="img" aria-label="5 / 5">★★★★★</div><p>Very professional employees with knowledge about their job, very kind and communicative, price is also very good, they came so fast! 10/10</p><footer><b>Jagoda Osińska</b><span data-el="πριν 1 χρόνο">a year ago</span></footer></blockquote>
+<blockquote class="q"><div class="stars" role="img" aria-label="5 / 5">★★★★★</div><p>I recently had the pleasure of experiencing top-notch service that combined exceptional professionalism with affordable pricing. Johnny's work was executed with precision and attention to detail, exceeding my expectations. Highly recommend!</p><footer><b>Jawad F.</b><span data-el="πριν 3 χρόνια">3 years ago</span></footer></blockquote>
+<blockquote class="q"><div class="stars" role="img" aria-label="5 / 5">★★★★★</div><p>Best services ever. Thank you guys for the immediate respond</p><footer><b>Costas Live</b><span data-el="πριν 8 μήνες">8 months ago</span></footer></blockquote>
+<blockquote class="q"><div class="stars" role="img" aria-label="5 / 5">★★★★★</div><p>THE BEST!! THANK YOU!!</p><footer><b>Lelos JDM</b><span data-el="πριν 3 χρόνια">3 years ago</span></footer></blockquote>
+<blockquote class="q"><div class="stars" role="img" aria-label="5 / 5">★★★★★</div><p>Thank you very much!! Very good service!!</p><footer><b>ΓΙΩΡΓΟΣ ΧΡΙΛΑΟΥ</b><span data-el="πριν 3 χρόνια">3 years ago</span></footer></blockquote>
   </div>
 </section>
 <section class="band">
-  <div><h2 data-el="Έχετε πρόβλημα τώρα;">Got a problem right now?</h2><p data-el="Καλέστε μας ή στείλτε μήνυμα στο WhatsApp. Απαντάμε κάθε μέρα, 24 ώρες.">Call us or message on WhatsApp. We answer every day, 24 hours.</p></div>
-  <div><a class="num" href="tel:+35799489888">99 489888</a><a class="btn light" href="https://wa.me/35799489888" target="_blank" rel="noopener" data-el="Μήνυμα στο WhatsApp">Message on WhatsApp</a></div>
+  <div><h2 data-el="Έχετε πρόβλημα τώρα;">Got a problem right now?</h2><p data-el="Καλέστε μας ή γράψτε μας στο WhatsApp. Απαντάμε κάθε μέρα, όλο το 24ωρο.">Call us or message on WhatsApp. We answer every day, 24 hours.</p></div>
+  <div><a class="num" href="tel:+35799489888">99 489888</a><a class="btn light" href="https://wa.me/35799489888" target="_blank" rel="noopener" data-el="Γράψτε μας στο WhatsApp">Message on WhatsApp</a></div>
 </section>
 <section class="areas pa" aria-label="Areas" style="margin-top:clamp(64px,8vw,120px)">
   <div class="mq m1"></div><div class="mq m2"></div>
@@ -301,7 +303,7 @@ html{scroll-behavior:smooth}
   <div>
     <h2 data-el="Πείτε μας τι είδατε.">Tell us what you saw.</h2>
     <a class="num" href="tel:+35799489888">99 489888</a>
-    <p data-el="24 ώρες το 24ωρο. Δωρεάν προσφορά.">24 hours a day. Free quote.</p>
+    <p data-el="Όλο το 24ωρο. Δωρεάν προσφορά.">24 hours a day. Free quote.</p>
   </div>
   <form id="form">
     <label><span data-el="Όνομα *">Name *</span><input required autocomplete="name"></label>
@@ -315,14 +317,14 @@ html{scroll-behavior:smooth}
 </main>
 <div class="foot">
   <div class="fg">
-    <div class="fcall"><small data-el="Τηλεφωνήστε, όποια ώρα">Call us, any time</small><a class="tel" href="tel:+35799489888">99 489888</a><small data-el="24 ώρες, 7 ημέρες την εβδομάδα">24 hours, 7 days a week</small>
-      <ul><li data-el="Πάφος, Κύπρος">Paphos, Cyprus</li><li data-el="Παγκύπρια εξυπηρέτηση">Island-wide service</li><li><a href="https://wa.me/35799489888" target="_blank" rel="noopener" data-el="Μήνυμα στο WhatsApp">Message us on WhatsApp</a></li></ul></div>
+    <div class="fcall"><small data-el="Καλέστε μας οποιαδήποτε ώρα">Call us, any time</small><a class="tel" href="tel:+35799489888">99 489888</a><small data-el="Όλο το 24ωρο, 7 μέρες την εβδομάδα">24 hours, 7 days a week</small>
+      <ul><li data-el="Πάφος, Κύπρος">Paphos, Cyprus</li><li data-el="Παγκύπρια εξυπηρέτηση">Island-wide service</li><li><a href="https://wa.me/35799489888" target="_blank" rel="noopener" data-el="Γράψτε μας στο WhatsApp">Message us on WhatsApp</a></li></ul></div>
     <div><h4 data-el="Εταιρεία">Company</h4><ul><li><a href="index.html" data-el="Αρχική">Home</a></li><li><a href="about.html" data-el="Η εταιρεία">About</a></li><li><a href="index.html#how" data-el="Πώς δουλεύουμε">How it works</a></li><li><a href="contact.html" data-el="Επικοινωνία">Contact</a></li></ul></div>
     <div><h4 data-el="Εξερευνήστε">Explore</h4><ul><li><a href="services.html" data-el="Υπηρεσίες">Services</a></li><li><a href="index.html#spot" data-el="Αναγνωρίστε τα">Spot them</a></li><li><a href="index.html#clients" data-el="Πελάτες">Clients</a></li><li><a href="#contact" data-el="Δωρεάν προσφορά">Free quote</a></li></ul></div>
     <div><h4 data-el="Υπηρεσίες">Services</h4><ul id="flist"></ul></div>
   </div>
   <div class="cb">
-    <p><span data-el="Να σας καλέσουμε εμείς;">Rather we call you?</span><small data-el="Αφήστε το κινητό σας.">Leave your mobile number.</small></p>
+    <p><span data-el="Να σας καλέσουμε εμείς;">Rather we call you?</span><small data-el="Αφήστε μας το κινητό σας.">Leave your mobile number.</small></p>
     <form id="cbform"><input class="cbi" type="tel" required autocomplete="tel" aria-label="Mobile" placeholder="99 000000"><button class="btn light" type="submit" data-el="Καλέστε με">Call me</button><p class="sent" role="status"></p></form>
   </div>
   <div class="legal"><span class="cr">© 2026 Panic Pest Control · <span data-el="Ανάπτυξη από">Developed by</span> <a class="ab" href="https://air-balloon.eu" target="_blank" rel="noopener" aria-label="Air Balloon"><img alt="Air Balloon" width="118" height="20" src="data:image/webp;base64,UklGRkYEAABXRUJQVlA4WAoAAAAQAAAAxAAAIAAAQUxQSIEDAAABoFVrcxbpKglxMCUBCSUBBycOBgeNA3CQcdDjIBKQUBIi4bkgP0Cf+a4jYgLkxikX8iz/+Fo422Wq+rig2lLVvyJRzZc5/rgVrOHwGDWz8Em55n+abYXz8dKPedfyHxY2On35FKvFv0sdyGu0+OPA9iGyOJRF/qzg4Cb1Fdg+RMSmIH/XBq7SngrYp9z7v6eASu8C+R8swSr9GewmXZIXKEeKPSFVwymk8yYSlrdjfWGKs4ULwhSjTQ+a5mhTn4MOLLBXgmqo6BxtasVMr8eWUv06KWeX7wL0WaaaY5++nKonfYSlwtmTtgIcMqhwVAxWEd0KZ3+piITM6HbHi2qHZjpdW2Gjt8z3hY3eV8Pgd0TAe77pdBWRMbbr2i11KHs0WzLgUy04kPdoNv84MN2lDuRltnl3IHXsQw4dLyhpiXHJgKuIjWGPybBKXR1cK/Imm9T1DfkuBzepxwKplYZKj8MepGoOWUQy5HVWtcVr6SYvDcCkHQ7INV2kMzjYPRu4SlsLzKcJfofgaMEqbS1gInaY1NUr5Y5sQeqnRXpDAasMLrDfooBK7wx+ClBGDHJHlt4VdhEJ0rYKX9ft0ung0r9CukLh95YESfozmIhIBhtIEDusS+GQwVKxy1wG4kAolCsE8i0H6ECEdFog96mDtlz6C6US5hjXcy1etoxMA5Lh63EBDhkM4KdQYOlKkKSVBxxE5JUZvc5GZHQHa9iypeZNBr8jUuAkM7B0bODakS7Qg/HrvgZ8aIVYsUz/XWnIG7ICaarYAUxyi/Mx5Qo7zUB572v9g2QF8JyPAhSTWyLVvMRzeRRh5F1Th0U6b1LIQ1AaYk77rXLPUVml7s+ykQOCiERY5TFSKCMT5JaI7dnd36tK7zX10CjP2gcUDhGRN+iDMthAgqXn2ju+apFnFe1LEE8ZpNfumiH3qYN+gle2ivnDyF3f4Hr6ga+efJc4vLoSJPmEvcKxxCXTfEopvLX1HxDlvMDW8eI2A16tsIHrR0y1waf4Ah7DyTKwSzUUeNX0jftdsgKHnYI5MMlHyNpV0rNkBTjyUQB2aUbA3+u6ZSjTfbIClJyPAhSTD5HFWz6tD5PoNN2k05xmVnmAaKadVD5GNOYCnpcgczrbKaRqOIVUDV172kRE5p/sfuwmg/Enux+7icieXo05pamxp9Qjoms+3N9LkEdqSnFgTwkAVlA4IJ4AAADwCgCdASrFACEAPmUmj0WkIiEapABABkS0gYwB+gH8A8gD6AP4ADyAP4B+AH6AU/6VAyMeali/7lQRjMVHM0+Ys0osrXo0f7PURLCVaTSNlzHZTRTRnGllIHyJ65sX0AAA/TH5Xquo7DQF4eqPs3dtJA5d8yyalnq/Zugu8sji/ysQA88rRf+Zf8qYRLUf+AP84REfuPfnCPf+9BoAAA=="></a></span>
@@ -344,12 +346,12 @@ html{scroll-behavior:smooth}
 var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
 var lang='en',ctx,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var CATS=[
- {id:'crawl',c:'#7a1a1f',en:['Crawling insects','Cockroaches, ants, silverfish, spiders',['Droppings or egg cases in kitchens','Ant trails along walls','Sightings at night near water']],el:['Έρποντα έντομα','Κατσαρίδες, μυρμήγκια, ψαράκια, αράχνες',['Περιττώματα ή αυγοθήκες στην κουζίνα','Σειρές μυρμηγκιών στους τοίχους','Εμφανίσεις τη νύχτα κοντά σε νερό']]},
+ {id:'crawl',c:'#7a1a1f',en:['Crawling insects','Cockroaches, ants, silverfish, spiders',['Droppings or egg cases in kitchens','Ant trails along walls','Sightings at night near water']],el:['Έντομα που σέρνονται','Κατσαρίδες, μυρμήγκια, ψαράκια, αράχνες',['Περιττώματα ή αυγοθήκες στην κουζίνα','Μυρμήγκια που περπατούν στη σειρά στους τοίχους','Τα βλέπετε τη νύχτα κοντά σε νερό']]},
  {id:'fly',c:'#c4791a',en:['Flying insects','Flies, mosquitoes, wasps',['Nests under roofs or shutters','Standing water in the garden','Flies gathering around bins']],el:['Ιπτάμενα έντομα','Μύγες, κουνούπια, σφήκες',['Φωλιές σε στέγες ή παντζούρια','Στάσιμα νερά στον κήπο','Μύγες γύρω από τους κάδους']]},
- {id:'bed',c:'#4b2142',en:['Bed bugs & fleas','Bed bugs, fleas',['Bites that appear overnight','Small dark spots on mattress seams','Pets scratching more than usual']],el:['Κοριοί και ψύλλοι','Κοριοί, ψύλλοι',['Τσιμπήματα που εμφανίζονται τη νύχτα','Μικρές σκούρες κηλίδες στις ραφές του στρώματος','Κατοικίδια που ξύνονται περισσότερο']]},
- {id:'rat',c:'#2f3a45',en:['Rodents','Rats, mice, other rodents',['Gnaw marks on packaging or cables','Droppings in cupboards','Scratching sounds in walls or roof']],el:['Τρωκτικά','Αρουραίοι, ποντίκια, άλλα τρωκτικά',['Ίχνη ροκανίσματος σε συσκευασίες ή καλώδια','Περιττώματα σε ντουλάπια','Θόρυβοι σε τοίχους ή στέγη']]},
+ {id:'bed',c:'#4b2142',en:['Bed bugs & fleas','Bed bugs, fleas',['Bites that appear overnight','Small dark spots on mattress seams','Pets scratching more than usual']],el:['Κοριοί και ψύλλοι','Κοριοί, ψύλλοι',['Τσιμπήματα που βγαίνουν μέσα στη νύχτα','Μικρές σκούρες κηλίδες στις ραφές του στρώματος','Κατοικίδια που ξύνονται πιο πολύ από το κανονικό']]},
+ {id:'rat',c:'#2f3a45',en:['Rodents','Rats, mice, other rodents',['Gnaw marks on packaging or cables','Droppings in cupboards','Scratching sounds in walls or roof']],el:['Τρωκτικά','Αρουραίοι, ποντίκια, άλλα τρωκτικά',['Δαγκωματιές σε συσκευασίες ή καλώδια','Περιττώματα σε ντουλάπια','Γρατζουνιές και θόρυβοι σε τοίχους ή ταβάνι']]},
  {id:'wood',c:'#6b4423',en:['Termites & woodworm','Termites, woodworm',['Tiny holes in timber','Fine wood dust under furniture','Wood that sounds hollow']],el:['Τερμίτες και σαράκι','Τερμίτες, σαράκι',['Μικρές τρύπες στο ξύλο','Λεπτή σκόνη κάτω από έπιπλα','Ξύλο που ακούγεται κούφιο']]},
- {id:'bird',c:'#1f4a45',en:['Birds & snakes','Birds, snakes',['Nesting material on roofs or ledges','Heavy droppings on terraces','Shed skins or sightings in the garden']],el:['Πτηνά και φίδια','Πτηνά, φίδια',['Υλικά φωλιάς σε στέγες ή περβάζια','Πολλές ακαθαρσίες σε βεράντες','Δέρμα φιδιού ή εμφανίσεις στον κήπο']]}
+ {id:'bird',c:'#1f4a45',en:['Birds & snakes','Birds, snakes',['Nesting material on roofs or ledges','Heavy droppings on terraces','Shed skins or sightings in the garden']],el:['Πουλιά και φίδια','Πουλιά, φίδια',['Υλικά φωλιάς σε στέγες ή περβάζια','Πολλά περιττώματα σε βεράντες','Πουκάμισο φιδιού ή φίδια που φαίνονται στον κήπο']]}
 ];
 var AREAS={en:[['Kato Paphos','Chloraka','Peyia','Polis','Kissonerga','Tala','Mesa Chorio','Aphrodite Hills'],['Minthis Hills','Secret Valley','Pissouri','Limassol','Nicosia','Larnaca','Famagusta']],el:[['Κάτω Πάφος','Χλώρακα','Πέγεια','Πόλις','Κισσόνεργα','Τάλα','Μέσα Χωριό','Aphrodite Hills'],['Minthis Hills','Secret Valley','Πισσούρι','Λεμεσός','Λευκωσία','Λάρνακα','Αμμόχωστος']]};
 
