@@ -402,11 +402,17 @@ P.forEach(function(el,k){
  el.querySelector('.wp-go').setAttribute('href','/services#'+CATS[WAVE[k][1]].id);
 });
 /* hover picks the panel from fixed equal slots, so growing panels never move what's under the cursor */
+var lastSw=0,lastX=0,swT=0;
+function hover(){
+ var x=lastX,hit=-1;
+ for(var k=0;k<P.length;k++){var r=P[k].getBoundingClientRect();if(x>=r.left&&x<=r.right){hit=k;break}}
+ if(hit<0||hit===won)return;
+ var n=Date.now(),w=350-(n-lastSw);
+ if(w>0){clearTimeout(swT);swT=setTimeout(hover,w+10);return}
+ lastSw=n;held=true;wave(hit)}
 row.addEventListener('pointermove',function(e){
  if(e.pointerType!=='mouse'||innerWidth<=1000)return;
- var A=P[won];if(A){var ar=A.getBoundingClientRect();if(e.clientX>=ar.left&&e.clientX<=ar.right)return}
- var l=P[0].getBoundingClientRect().left,r=P[P.length-1].getBoundingClientRect().right,t=(e.clientX-l)/(r-l);
- if(t<0||t>1)return;held=true;wave(Math.min(P.length-1,Math.floor(t*P.length)))});
+ lastX=e.clientX;hover()});
 row.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')held=false});
 
 /* video hero: image sequence on two canvases */

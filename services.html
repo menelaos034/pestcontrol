@@ -388,7 +388,7 @@ function render(){
  var o=lang==='el'?2:0,li=function(s){return '<li>'+s+'</li>'};
  $('#cats').innerHTML=CATS.map(function(c,i){var d=c[lang];
   var n=PESTS[c.id].length;
-  return '<section class="cat" id="'+c.id+'" style="--c:'+c.c+'"><div class="ch"><img loading="lazy" alt="" src="'+(MYPIC[i]||U(SPIC[i],1800))+'"><div class="cwrap"><div class="cl"><h2>'+d[0]+'</h2><p class="who">'+d[1]+'</p><small>'+T('Signs to look for','Τι να προσέξετε')+'</small><ul class="signs">'+d[2].map(li).join('')+'</ul><div class="cta"><a class="btn" href="tel:+35799489888">'+T('Call 99 489888','Καλέστε 99 489888')+'</a><a class="btn ghost light" href="#contact">'+T('Free quote','Δωρεάν προσφορά')+'</a></div></div><ul class="pests">'+PESTS[c.id].map(function(p){return '<li class="pest"><i class="ic">'+ICONS[p[0]]+'</i><div><h3>'+p[o]+'</h3><p>'+p[o+1]+'</p></div></li>'}).join('')+'</ul></div></div></section>'}).join('');
+  return '<section class="cat" id="'+c.id+'" style="--c:'+c.c+'"><div class="ch"><img alt="" decoding="async" src="'+(MYPIC[i]||U(SPIC[i],1800))+'"><div class="cwrap"><div class="cl"><h2>'+d[0]+'</h2><p class="who">'+d[1]+'</p><small>'+T('Signs to look for','Τι να προσέξετε')+'</small><ul class="signs">'+d[2].map(li).join('')+'</ul><div class="cta"><a class="btn" href="tel:+35799489888">'+T('Call 99 489888','Καλέστε 99 489888')+'</a><a class="btn ghost light" href="#contact">'+T('Free quote','Δωρεάν προσφορά')+'</a></div></div><ul class="pests">'+PESTS[c.id].map(function(p){return '<li class="pest"><i class="ic">'+ICONS[p[0]]+'</i><div><h3>'+p[o]+'</h3><p>'+p[o+1]+'</p></div></li>'}).join('')+'</ul></div></div></section>'}).join('');
  $('#flist').innerHTML=CATS.map(function(c){return '<li><a href="#'+c.id+'">'+c[lang][0]+'</a></li>'}).join('');
  ['.m1','.m2'].forEach(function(s,i){var h=AREAS[lang][i].map(function(a){return '<span>'+a+'</span>'}).join('');$(s).innerHTML=h+h+h});
 }
@@ -463,6 +463,13 @@ addEventListener('wheel',function(e){if(!mq()||e.ctrlKey||Math.abs(e.deltaY)<4)r
 addEventListener('keydown',function(e){if(!mq()||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName))return;var d=({ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1})[e.key];if(d&&Date.now()>=lock&&go(d))e.preventDefault()});
 })();
 try{if(localStorage.getItem('ppc-lang')==='el')document.querySelector('[data-lang=el]').click()}catch(e){}
+
+/* deep links (services#bed): re-align after fonts and photos settle, until the visitor scrolls */
+(function(){var id=location.hash.slice(1);if(!id)return;var go=true;
+function al(){if(!go)return;var e=document.getElementById(id);if(e)window.scrollTo({top:e.getBoundingClientRect().top+scrollY,behavior:'instant'})}
+['wheel','touchstart','keydown','mousedown'].forEach(function(t){addEventListener(t,function(){go=false},{once:true,passive:true})});
+al();addEventListener('load',al);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(al);
+[300,800,1600,3000].forEach(function(t){setTimeout(al,t)});setTimeout(function(){go=false},3200)})();
 </script>
 </body>
 </html>
