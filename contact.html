@@ -237,7 +237,7 @@ html{scroll-behavior:smooth}
 .way{display:flex;flex-direction:column;justify-content:space-between;gap:48px;min-height:240px;padding:26px;border-radius:var(--r);background:#fff;transition:transform .35s var(--ease),background .3s,color .3s}
 .way:hover{transform:translateY(-4px);background:var(--ink);color:#fff}
 .way small{display:block;font-size:19px;color:var(--mute);transition:color .3s}.way:hover small{color:#b9b5ad}
-.way strong{display:block;font-size:clamp(26px,2.4vw,34px);font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.way strong{display:block;font-size:clamp(22px,2vw,30px);font-weight:500;letter-spacing:-.03em;line-height:1.1}.way strong.num{white-space:nowrap}
 .way span{font-size:19px}
 .info{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .info div{border-top:1px solid var(--line);padding-top:20px}.info h3{font-size:26px;margin-bottom:8px}.info p{color:var(--mute)}
@@ -274,8 +274,8 @@ html{scroll-behavior:smooth}
 </section>
 <section class="sec" style="padding-bottom:0">
   <div class="ways">
-    <a class="way" href="tel:+35799489888"><div><small data-el="Τηλέφωνο">Phone</small></div><div><strong>+357 99 489 888</strong><span data-el="24 ώρες, 7 μέρες">24 hours, 7 days</span></div></a>
-    <a class="way" href="https://wa.me/35799489888" target="_blank" rel="noopener"><div><small>WhatsApp</small></div><div><strong data-el="Στείλτε μήνυμα">Send a message</strong><span data-el="Με φωτογραφία, αν θέλετε">Photos welcome</span></div></a>
+    <a class="way" href="tel:+35799489888"><div><small data-el="Τηλέφωνο">Phone</small></div><div><strong class="num">+357 99 489 888</strong><span data-el="24 ώρες, 7 μέρες">24 hours, 7 days</span></div></a>
+    <a class="way" href="https://wa.me/35799489888" target="_blank" rel="noopener"><div><small>WhatsApp</small></div><div><strong data-el="Στείλτε μήνυμα">Send a message</strong><span data-el="Με φωτογραφία">Photos welcome</span></div></a>
     <a class="way" href="https://www.facebook.com/profile.php?id=100057123563670" target="_blank" rel="noopener"><div><small>Facebook</small></div><div><strong data-el="Ακολουθήστε μας">Follow us</strong><span data-el="Νέα και φωτογραφίες">News and photos</span></div></a>
     <a class="way" href="https://www.tiktok.com/@panicpestcontrol4" target="_blank" rel="noopener"><div><small>TikTok</small></div><div><strong data-el="Ακολουθήστε μας">Follow us</strong><span>@panicpestcontrol4</span></div></a>
   </div>
