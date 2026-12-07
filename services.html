@@ -420,7 +420,7 @@ function seo(l){var d=SEO[l];document.title=d[0];[['meta[name=description]',d[1]
 function setLang(l){
  if(l===lang)return;
  if(ctx)ctx.revert();
- lang=l;document.documentElement.lang=l;seo(l);
+ lang=l;document.documentElement.lang=l;seo(l);try{localStorage.setItem('ppc-lang',l)}catch(e){}
  $$('[data-el]').forEach(function(e){if(e.dataset.en===undefined)e.dataset.en=e.textContent;e.textContent=l==='el'?e.dataset.el:e.dataset.en});
  $$('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l)});
  $$('.sent').forEach(function(e){e.textContent=''});
@@ -461,6 +461,7 @@ addEventListener('wheel',function(e){if(!mq()||e.ctrlKey||Math.abs(e.deltaY)<4)r
  if(go(e.deltaY>0?1:-1))e.preventDefault()},{passive:false});
 addEventListener('keydown',function(e){if(!mq()||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName))return;var d=({ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1})[e.key];if(d&&Date.now()>=lock&&go(d))e.preventDefault()});
 })();
+try{if(localStorage.getItem('ppc-lang')==='el')document.querySelector('[data-lang=el]').click()}catch(e){}
 </script>
 </body>
 </html>

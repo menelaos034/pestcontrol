@@ -538,7 +538,7 @@ function setLang(l){
  if(l===lang)return;
  if(ctx)ctx.revert();
  frame=0;
- lang=l;document.documentElement.lang=l;seo(l);
+ lang=l;document.documentElement.lang=l;seo(l);try{localStorage.setItem('ppc-lang',l)}catch(e){}
  $$('[data-el]').forEach(function(e){if(e.dataset.en===undefined)e.dataset.en=e.textContent;e.textContent=l==='el'?e.dataset.el:e.dataset.en});
  $$('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l)});
  $$('.sent').forEach(function(e){e.textContent=''});
@@ -564,6 +564,7 @@ function refresh(){if(window.ScrollTrigger&&!still)ScrollTrigger.refresh()}
 if(document.fonts)document.fonts.ready.then(function(){layout();refresh()});
 addEventListener('load',refresh);
 })();
+try{if(localStorage.getItem('ppc-lang')==='el')document.querySelector('[data-lang=el]').click()}catch(e){}
 </script>
 </body>
 </html>
