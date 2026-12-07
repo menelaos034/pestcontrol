@@ -258,7 +258,7 @@ form input:focus,form textarea:focus{border-color:var(--ink);outline:0}
 </section>
 
 <section class="wavesec" id="spot">
-  <div class="head"><div><h2 data-el="Σας θυμίζει κάτι;">Recognise anyone?</h2><p data-el="Περάστε το ποντίκι ή πατήστε σε μια φωτογραφία και κλείστε ραντεβού.">Hover or tap a photo, then book a visit.</p></div></div>
+  <div class="head"><div><h2 data-el="Σας θυμίζει κάτι;">Recognise anyone?</h2><p data-el="Επιλέξτε μια φωτογραφία και μάθετε πώς αντιμετωπίζουμε το κάθε παράσιτο.">Pick a photo to see how we deal with each pest.</p></div></div>
   <div class="wrow" id="wrow"></div>
 </section>
 
@@ -404,6 +404,7 @@ P.forEach(function(el,k){
 /* hover picks the panel from fixed equal slots, so growing panels never move what's under the cursor */
 row.addEventListener('pointermove',function(e){
  if(e.pointerType!=='mouse'||innerWidth<=1000)return;
+ var A=P[won];if(A){var ar=A.getBoundingClientRect();if(e.clientX>=ar.left&&e.clientX<=ar.right)return}
  var l=P[0].getBoundingClientRect().left,r=P[P.length-1].getBoundingClientRect().right,t=(e.clientX-l)/(r-l);
  if(t<0||t>1)return;held=true;wave(Math.min(P.length-1,Math.floor(t*P.length)))});
 row.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')held=false});
