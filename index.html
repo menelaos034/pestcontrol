@@ -357,7 +357,7 @@ function lists(){
   return '<div class="row'+(on?' on':'')+'" data-i="'+i+'"><button type="button" aria-expanded="'+on+'"><h3>'+d[0]+'</h3><span class="plus"></span></button><div class="more"><div><div class="in"><img class="ph" loading="lazy" alt="" src="'+PI(i,700)+'"><p class="who">'+d[1]+'</p><small>'+T('Signs to look for','Τι να προσέξετε')+'</small><ul>'+d[2].map(function(s){return '<li>'+s+'</li>'}).join('')+'</ul><a class="btn" href="#contact">'+T('Book a visit','Κλείστε ραντεβού')+'</a></div></div></div></div>'}).join('');
  $('#flist').innerHTML=CATS.map(function(c,i){return '<li><a href="services.html#'+c.id+'" data-go="'+i+'">'+c[lang][0]+'</a></li>'}).join('');
  ['.m1','.m2'].forEach(function(s,i){var h=AREAS[lang][i].map(function(a){return '<span>'+a+'</span>'}).join('');$(s).innerHTML=h+h+h});
- $('#wrow').querySelectorAll('.wp').forEach(function(p,k){var w=WAVE[k],n=T(w[2],w[3]);p.querySelector('h3').textContent=n;p.querySelector('.wp-hit').setAttribute('aria-label',n);p.querySelector('.wp-go').textContent=T('Book','Ραντεβού')});
+ $('#wrow').querySelectorAll('.wp').forEach(function(p,k){var w=WAVE[k],n=T(w[2],w[3]);p.querySelector('h3').textContent=n;p.querySelector('.wp-hit').setAttribute('aria-label',n);p.querySelector('.wp-go').textContent=T('Learn more','Μάθετε περισσότερα')});
 }
 function picture(i,now){
  var im=new Image();im.alt='';im.src=PI(i,1100);im.style.zIndex=++z;stage.appendChild(im);
@@ -375,7 +375,7 @@ $('#flist').addEventListener('click',function(e){var a=e.target.closest('[data-g
 
 /* wave */
 var row=$('#wrow');
-row.innerHTML=WAVE.map(function(w){return '<div class="wp"><button type="button" class="wp-hit" aria-pressed="false"><img loading="lazy" alt="" src="'+U(w[0],900)+'"></button><div class="wp-cap"><h3></h3><a class="btn light wp-go" href="#services"></a></div></div>'}).join('');
+row.innerHTML=WAVE.map(function(w){return '<div class="wp"><button type="button" class="wp-hit" aria-pressed="false"><img loading="lazy" alt="" src="'+U(w[0],900)+'"></button><div class="wp-cap"><h3></h3><a class="btn light wp-go" href="services.html"></a></div></div>'}).join('');
 var P=[].slice.call(row.children),won=-1,held=false;
 function wave(i,fast){
  if(i===won)return;won=i;
@@ -391,7 +391,7 @@ function wave(i,fast){
 P.forEach(function(el,k){
  el.firstChild.addEventListener('focus',function(){held=true;wave(k)});
  el.firstChild.addEventListener('click',function(){held=true;wave(k)});
- el.querySelector('.wp-go').addEventListener('click',function(){pick(WAVE[k][1])});
+ el.querySelector('.wp-go').setAttribute('href','services.html#'+CATS[WAVE[k][1]].id);
 });
 /* hover picks the panel from fixed equal slots, so growing panels never move what's under the cursor */
 row.addEventListener('pointermove',function(e){
