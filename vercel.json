@@ -1,1 +1,1 @@
-{"cleanUrls":true,"trailingSlash":false}
+{"cleanUrls": true, "trailingSlash": false, "rewrites": [{"source": "/services/:s", "destination": "/services-:s"}, {"source": "/pest-guide/:s", "destination": "/pest-guide-:s"}, {"source": "/industries/:s", "destination": "/industries-:s"}]}
